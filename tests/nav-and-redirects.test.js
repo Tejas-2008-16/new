@@ -62,26 +62,38 @@ test('All 24 calculator pages + hub contain all 25 strip links with exact single
   }
 });
 
-test('Post Office article URL redirect and zero stale internal references', () => {
-  const oldSlug = 'post-office-time-deposit-calculator';
-  const newSlug = 'how-to-calculate-post-office-time-deposit-interest-and-maturity';
-  const newUrl = `https://www.calculatorship.in/${newSlug}`;
+test('Retired article URLs redirect to /blog and leave no stale internal references', () => {
+  // The five articles replaced in the December 2026 content update.
+  const RETIRED = [
+    'how-to-calculate-percentage',
+    'how-to-calculate-gold-jewellery-price',
+    'how-to-calculate-gst-from-total-bill-amount',
+    'how-to-calculate-post-office-time-deposit-interest-and-maturity',
+    'how-to-calculate-fuel-cost-for-a-trip'
+  ];
 
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-  const redir = (vercel.redirects || []).find(r => r.source === `/${oldSlug}`);
-  assert.ok(redir, 'vercel.json missing redirect from old Post Office article URL');
-  assert.equal(redir.destination, `/${newSlug}`);
-  assert.equal(redir.permanent, true);
+  const redirects = vercel.redirects || [];
 
-  assert.equal(fs.existsSync(path.join(PUBLIC, `${oldSlug}.html`)), false, 'old HTML file should be renamed');
-  const articleHtml = fs.readFileSync(path.join(PUBLIC, `${newSlug}.html`), 'utf8');
-  assert.ok(articleHtml.includes(`<link rel="canonical" href="${newUrl}">`), 'canonical updated');
-  assert.ok(articleHtml.includes(`<meta property="og:url" content="${newUrl}">`), 'og:url updated');
-  assert.ok(articleHtml.includes(`"mainEntityOfPage":"${newUrl}"`), 'JSON-LD mainEntityOfPage updated');
+  for (const slug of RETIRED) {
+    assert.equal(fs.existsSync(path.join(PUBLIC, `${slug}.html`)), false,
+      `${slug}.html should be removed`);
+    const redir = redirects.find(r => r.source === `/${slug}`);
+    assert.ok(redir, `vercel.json missing redirect for /${slug}`);
+    assert.equal(redir.destination, '/blog');
+    assert.equal(redir.permanent, true);
+  }
+
+  // The old Post Office short URL should also land on the blog now.
+  const legacy = redirects.find(r => r.source === '/post-office-time-deposit-calculator');
+  assert.ok(legacy, 'vercel.json missing the legacy Post Office redirect');
+  assert.equal(legacy.destination, '/blog');
 
   const filesToCheck = fs.readdirSync(PUBLIC).filter(f => f.endsWith('.html') || f === 'sitemap.xml' || f === 'llms.txt');
   for (const f of filesToCheck) {
     const content = fs.readFileSync(path.join(PUBLIC, f), 'utf8');
-    assert.equal(content.includes(oldSlug), false, `${f}: still contains stale slug ${oldSlug}`);
+    for (const slug of RETIRED) {
+      assert.equal(content.includes(slug), false, `${f}: still contains retired slug ${slug}`);
+    }
   }
 });

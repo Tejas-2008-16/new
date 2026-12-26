@@ -72,7 +72,32 @@
     },
     {
       "source": "/post-office-time-deposit-calculator",
-      "destination": "/how-to-calculate-post-office-time-deposit-interest-and-maturity",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-calculate-percentage",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-calculate-gold-jewellery-price",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-calculate-gst-from-total-bill-amount",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-calculate-post-office-time-deposit-interest-and-maturity",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-calculate-fuel-cost-for-a-trip",
+      "destination": "/blog",
       "permanent": true
     }
   ],

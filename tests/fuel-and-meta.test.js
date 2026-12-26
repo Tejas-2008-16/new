@@ -32,11 +32,11 @@ const KEYWORD_MAP = [
   ['discount-calculator.html', 'discount calculator'],
   ['fuel-cost-calculator.html', 'fuel cost calculator'],
   ['date-difference-calculator.html', 'date difference calculator'],
-  ['how-to-calculate-percentage.html', 'how to calculate percentage'],
-  ['how-to-calculate-gold-jewellery-price.html', 'how to calculate gold jewellery price'],
-  ['how-to-calculate-gst-from-total-bill-amount.html', 'how to calculate GST from a total bill amount'],
-  ['how-to-calculate-post-office-time-deposit-interest-and-maturity.html', 'post office time deposit'],
-  ['how-to-calculate-fuel-cost-for-a-trip.html', 'how to calculate fuel cost for a trip']
+  ['how-much-loan-does-an-emi-support.html', 'how much loan'],
+  ['loan-prepayment-savings.html', 'loan prepayment'],
+  ['what-a-salary-hike-means-in-hand.html', 'salary hike'],
+  ['step-up-sip-explained.html', 'step-up sip'],
+  ['how-to-calculate-age.html', 'how to calculate age']
 ];
 
 test('Fuel Cost Calculator validates invalid distance, mileage, and fuel price', () => {
@@ -91,46 +91,58 @@ test('Fuel Cost Calculator mileage comparison values match 10/15/20 km/L', () =>
   assert.equal(c20.totalCost, 1500);
 });
 
-test('Fuel cost article HTML, blog link, sitemap, llms.txt, and bidirectional links exist', () => {
-  const articlePath = path.join(PUBLIC_DIR, 'how-to-calculate-fuel-cost-for-a-trip.html');
-  assert.ok(fs.existsSync(articlePath), 'article HTML must exist');
-  const articleHtml = fs.readFileSync(articlePath, 'utf8');
-  assert.match(articleHtml, /<link rel="canonical" href="https:\/\/www\.calculatorship\.in\/how-to-calculate-fuel-cost-for-a-trip">/);
-  assert.match(articleHtml, /href="\/fuel-cost-calculator"/);
-  assert.ok(!/noindex/i.test(articleHtml), 'article must not be noindex');
+test('Each article has canonical, schema, blog link, sitemap, llms.txt and a calculator link', () => {
+  // slug -> the calculator page that links back to it
+  const ARTICLES = [
+    ['how-much-loan-does-an-emi-support', 'emi-calculator.html'],
+    ['loan-prepayment-savings', 'emi-calculator.html'],
+    ['what-a-salary-hike-means-in-hand', 'in-hand-salary-calculator.html'],
+    ['step-up-sip-explained', 'index.html'],
+    ['how-to-calculate-age', 'age-calculator.html']
+  ];
 
-  // Verify JSON-LD Article + BreadcrumbList
-  const ldMatch = articleHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
-  assert.ok(ldMatch, 'article must contain JSON-LD');
-  const ld = JSON.parse(ldMatch[1]);
-  const graph = ld['@graph'] || [];
-  const art = graph.find(n => n['@type'] === 'Article');
-  const bc = graph.find(n => n['@type'] === 'BreadcrumbList');
-  assert.ok(art, 'must have Article schema');
-  assert.ok(bc, 'must have BreadcrumbList schema');
-  assert.equal(art.mainEntityOfPage, 'https://www.calculatorship.in/how-to-calculate-fuel-cost-for-a-trip');
-  assert.equal(art.datePublished, '2026-12-22');
-  assert.equal(art.dateModified, '2026-12-23');
-
-  // Bidirectional link from calculator to article
-  const calcHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'fuel-cost-calculator.html'), 'utf8');
-  assert.match(calcHtml, /href="\/how-to-calculate-fuel-cost-for-a-trip"/);
-
-  // Blog link & count
   const blogHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'blog.html'), 'utf8');
-  assert.match(blogHtml, /href="\/how-to-calculate-fuel-cost-for-a-trip"/);
+  const sitemapXml = fs.readFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), 'utf8');
+  const sitemapHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'sitemap.html'), 'utf8');
+  const llmsTxt = fs.readFileSync(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
+
   assert.match(blogHtml, /5 articles/);
 
-  // Sitemap XML has exactly one entry
-  const sitemapXml = fs.readFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), 'utf8');
-  const matches = sitemapXml.match(/<loc>https:\/\/www\.calculatorship\.in\/how-to-calculate-fuel-cost-for-a-trip<\/loc>/g) || [];
-  assert.equal(matches.length, 1);
+  for (const [slug, calcFile] of ARTICLES) {
+    const articlePath = path.join(PUBLIC_DIR, `${slug}.html`);
+    assert.ok(fs.existsSync(articlePath), `${slug}.html must exist`);
+    const articleHtml = fs.readFileSync(articlePath, 'utf8');
 
-  // HTML sitemap and llms.txt
-  const sitemapHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'sitemap.html'), 'utf8');
-  assert.match(sitemapHtml, /href="\/how-to-calculate-fuel-cost-for-a-trip"/);
-  const llmsTxt = fs.readFileSync(path.join(PUBLIC_DIR, 'llms.txt'), 'utf8');
-  assert.match(llmsTxt, /https:\/\/www\.calculatorship\.in\/how-to-calculate-fuel-cost-for-a-trip/);
+    assert.match(articleHtml,
+      new RegExp(`<link rel="canonical" href="https://www\\.calculatorship\\.in/${slug}">`));
+    assert.ok(!/noindex/i.test(articleHtml), `${slug} must not be noindex`);
+
+    // JSON-LD: Article + BreadcrumbList + FAQPage
+    const ldMatch = articleHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    assert.ok(ldMatch, `${slug} must contain JSON-LD`);
+    const graph = (JSON.parse(ldMatch[1])['@graph'] || []);
+    const art = graph.find(n => n['@type'] === 'Article');
+    const bc = graph.find(n => n['@type'] === 'BreadcrumbList');
+    const faq = graph.find(n => n['@type'] === 'FAQPage');
+    assert.ok(art && bc && faq, `${slug} needs Article, BreadcrumbList and FAQPage schema`);
+    assert.equal(art.mainEntityOfPage, `https://www.calculatorship.in/${slug}`);
+    assert.equal(art.datePublished, '2026-12-26');
+    assert.equal(art.dateModified, '2026-12-26');
+
+    // The calculator page links to the article, and the blog lists it
+    const calcHtml = fs.readFileSync(path.join(PUBLIC_DIR, calcFile), 'utf8');
+    assert.match(calcHtml, new RegExp(`href="/${slug}"`), `${calcFile} must link to ${slug}`);
+    assert.match(blogHtml, new RegExp(`href="/${slug}"`), `blog.html must link to ${slug}`);
+
+    // Sitemap XML has exactly one entry
+    const matches = sitemapXml.match(
+      new RegExp(`<loc>https://www\\.calculatorship\\.in/${slug}</loc>`, 'g')) || [];
+    assert.equal(matches.length, 1, `${slug} must appear once in sitemap.xml`);
+
+    // HTML sitemap and llms.txt
+    assert.match(sitemapHtml, new RegExp(`href="/${slug}"`));
+    assert.match(llmsTxt, new RegExp(`https://www\\.calculatorship\\.in/${slug}`));
+  }
 });
 
 test('All 24 calculators and 5 articles have unique keyword-mapped meta descriptions and canonicals', () => {
