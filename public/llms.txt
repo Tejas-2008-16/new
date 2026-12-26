@@ -1,34 +1,62 @@
 # Calculatorship
 
-> Eight free calculators for India that start from the answer. Every calculator prints its formula, its step-by-step working and the official source of any statutory figure. Educational use only; not investment, tax or legal advice.
+> Free all-purpose calculators for money, tax, salary, everyday maths, and more, with beginner-friendly guides.
 
-## Calculators
+Calculatorship (https://www.calculatorship.in) provides 24 free, client-side calculators for money, tax, salary, everyday maths, and daily utilities, with stated formulas, assumptions, and worked examples. All results are estimates for educational use only and do not constitute financial, tax, or investment advice.
 
-- [Reverse EMI Calculator](https://www.calculatorship.in/reverse-emi-calculator): Enter a monthly EMI, an interest rate and a tenure to see the loan amount it supports — the EMI formula solved for the loan instead of the payment.
-- [Loan Prepayment Calculator](https://www.calculatorship.in/loan-prepayment-calculator): See how much interest an extra monthly payment saves and how many months it cuts from a loan.
-- [SIP Goal Calculator](https://www.calculatorship.in/sip-goal-calculator): Enter a target amount, a time horizon and an expected return to see the monthly SIP that reaches it, and how much of it is growth.
-- [Step-Up SIP Calculator](https://www.calculatorship.in/step-up-sip-calculator): See what a SIP becomes when the instalment rises by a fixed percentage every year, and how much the step-up adds.
-- [Lumpsum vs SIP Calculator](https://www.calculatorship.in/lumpsum-vs-sip-calculator): Compare investing an amount today against spreading the same amount as a monthly SIP, at the same rate and over the same period.
-- [Salary Hike Calculator](https://www.calculatorship.in/salary-hike-calculator): Turn a percentage hike into the new CTC, the new monthly salary and the extra in-hand pay after income tax.
-- [Gold Jewellery Price Calculator](https://www.calculatorship.in/gold-jewellery-price-calculator): Work out what a piece of gold jewellery should cost: the metal value by purity, making charges and 3% GST.
-- [Fuel Cost Calculator](https://www.calculatorship.in/fuel-cost-calculator): Enter the distance, your vehicle's mileage and the fuel price to get the cost of a trip and the cost per kilometre.
+## Home & Calculator Hub
+- [SIP Calculator (Home)](https://www.calculatorship.in/): Estimate mutual fund SIP future value with optional annual step-up.
+- [All 24 Calculators](https://www.calculatorship.in/calculators): Directory of all calculators.
 
-## Guides
+## Investing & Returns
+- [Lumpsum Calculator](https://www.calculatorship.in/lumpsum): Compounded future value of a one-time investment.
+- [CAGR Calculator](https://www.calculatorship.in/cagr-calculator): Compound Annual Growth Rate between initial and final values.
+- [Compound Interest Calculator](https://www.calculatorship.in/compound-interest-calculator): Compound interest with configurable compounding frequency.
+- [Simple Interest Calculator](https://www.calculatorship.in/simple-interest-calculator): Simple interest and maturity amount.
+- [Inflation Calculator](https://www.calculatorship.in/inflation-calculator): Future cost of living and purchasing power erosion.
 
-- [How Much Loan Does an EMI of ₹25,000 Support?](https://www.calculatorship.in/guides/how-much-loan-does-an-emi-support): The EMI formula read backwards: the loan a ₹25,000 monthly payment supports at 8.5% over 20 years, and why it is far smaller than EMI × months.
-- [Loan Prepayment: What Does ₹2,000 Extra a Month Save?](https://www.calculatorship.in/guides/loan-prepayment-savings): How an extra monthly payment cuts a loan short, why the saving is much larger than the amount paid, and a worked ₹30 lakh example.
-- [What Monthly SIP Reaches ₹1 Crore in 15 Years?](https://www.calculatorship.in/guides/sip-goal-calculation): The SIP formula solved for the instalment: how much a month reaches a target, a worked ₹1 crore example, and how the answer moves with time and rate.
-- [Step-Up SIP: What Happens When Your Instalment Rises 10% a Year](https://www.calculatorship.in/guides/step-up-sip-explained): What a step-up SIP is, why it needs a month-by-month calculation, and a worked example showing what a 10% annual increase adds.
-- [Lumpsum vs SIP: Which Grows More Over 10 Years?](https://www.calculatorship.in/guides/lumpsum-vs-sip): The same amount invested at once against the same amount spread as a monthly SIP — the arithmetic, why the lumpsum wins on paper, and what the comparison hides.
-- [Salary Hike Calculator: What a 15% Hike Means in Hand](https://www.calculatorship.in/guides/salary-hike-calculation): How a percentage hike turns into a new CTC and a new monthly in-hand figure, a worked ₹12 lakh example, and why the in-hand rise is smaller than the hike.
-- [How Gold Jewellery Is Priced: 22K, Making Charges and GST](https://www.calculatorship.in/guides/gold-jewellery-price-calculation): The four parts of a gold jewellery price — metal value by purity, making charges, wastage and 3% GST — with a worked example.
-- [How to Calculate the Fuel Cost of a Trip](https://www.calculatorship.in/guides/fuel-cost-for-a-trip): The fuel cost formula, a worked example, cost per kilometre, and why the brochure mileage figure makes the estimate too optimistic.
+## Loans, Deposits & Retirement
+- [EMI Calculator](https://www.calculatorship.in/emi-calculator): Monthly loan EMI, total interest, and optional prepayment impact.
+- [FD Calculator](https://www.calculatorship.in/fd-calculator): Fixed deposit maturity amount and interest earned.
+- [SCSS Calculator](https://www.calculatorship.in/scss-calculator): Senior Citizens Savings Scheme quarterly interest and maturity.
+- [SSY Calculator](https://www.calculatorship.in/ssy-calculator): Sukanya Samriddhi Yojana 21-year maturity estimate.
+- [EPF Calculator](https://www.calculatorship.in/epf-calculator): Employee Provident Fund corpus projection.
+- [NPS Calculator](https://www.calculatorship.in/nps-calculator): National Pension System corpus, lump-sum, and annuity estimate.
 
-## Site
+## Tax & Salary
+- [Income Tax Calculator](https://www.calculatorship.in/income-tax-calculator): Old vs New Tax Regime comparison for FY 2025-26 / FY 2026-27.
+- [Advance Tax Calculator](https://www.calculatorship.in/advance-tax-calculator): Quarterly advance tax instalment schedule.
+- [HRA Calculator](https://www.calculatorship.in/hra-calculator): House Rent Allowance tax exemption under Old Regime.
+- [In-Hand Salary Calculator](https://www.calculatorship.in/in-hand-salary-calculator): Monthly take-home salary from CTC.
+- [Gratuity Calculator](https://www.calculatorship.in/gratuity-calculator): Gratuity estimate under the Payment of Gratuity Act.
+- [GST Calculator](https://www.calculatorship.in/gst-calculator): GST exclusive and inclusive calculation.
 
-- [About](https://www.calculatorship.in/about): what Calculatorship covers and what it does not do
-- [Author](https://www.calculatorship.in/author): who writes and checks the figures
-- [Editorial policy](https://www.calculatorship.in/editorial-policy): how formulas and statutory figures are sourced
-- [Corrections](https://www.calculatorship.in/corrections): how to report a mistake
-- [Disclaimer](https://www.calculatorship.in/disclaimer): estimates, not advice
-- [Sitemap](https://www.calculatorship.in/sitemap): every page
+## Everyday & General
+- [Percentage Calculator](https://www.calculatorship.in/percentage-calculator): Find X% of a number, percentage change, ratio, and exam marks percentage.
+- [Gold Jewellery Price Calculator](https://www.calculatorship.in/gold-jewellery-price-calculator): Estimate gold jewellery bills with purity rate, net weight, making charges, and GST.
+- [Age Calculator](https://www.calculatorship.in/age-calculator): Calculate age in years, months, and days with next birthday countdown.
+- [Discount Calculator](https://www.calculatorship.in/discount-calculator): Calculate discount amount, final price, and optional stacked extra discount.
+- [Fuel Cost Calculator](https://www.calculatorship.in/fuel-cost-calculator): Estimate fuel needed and trip fuel cost from distance, mileage, and fuel price.
+- [Date Difference Calculator](https://www.calculatorship.in/date-difference-calculator): Count years, months, weeks, and days between two dates.
+
+## Guides & Articles
+- [Blog Index](https://www.calculatorship.in/blog): Hub of all Calculatorship everyday and personal finance guides.
+- [How Much Loan Does a ₹25,000 EMI Support?](https://www.calculatorship.in/how-much-loan-does-an-emi-support): The EMI formula read backwards: the loan a monthly payment supports at 8.5% over 20 years, and why it is far smaller than EMI × months.
+- [What Does ₹2,000 Extra a Month Save on a Loan?](https://www.calculatorship.in/loan-prepayment-savings): How an extra monthly payment cuts a loan short, why the saving is much larger than the amount paid, with a ₹30 lakh worked example.
+- [What a 15% Salary Hike Means in Hand](https://www.calculatorship.in/what-a-salary-hike-means-in-hand): How a percentage hike turns into a new CTC and a new monthly in-hand figure — and why the in-hand rise is smaller than the hike.
+- [Step-Up SIP: What Happens When Your SIP Rises 10% a Year](https://www.calculatorship.in/step-up-sip-explained): What a step-up SIP is, why it needs a month-by-month calculation, and what a 10% annual increase adds over 10 years.
+- [How to Calculate Age in Years, Months and Days](https://www.calculatorship.in/how-to-calculate-age): How an age calculator works: calendar subtraction instead of days ÷ 365, leap years, and a worked example.
+
+## Company & Legal
+- [About](https://www.calculatorship.in/about)
+- [Contact](https://www.calculatorship.in/contact)
+- [Editorial Policy](https://www.calculatorship.in/editorial-policy)
+- [Corrections Policy](https://www.calculatorship.in/corrections)
+- [Disclaimer](https://www.calculatorship.in/disclaimer)
+- [Privacy Policy](https://www.calculatorship.in/privacy)
+- [Terms of Use](https://www.calculatorship.in/terms)
+- [Cookie Policy](https://www.calculatorship.in/cookies)
+- [Sitemap](https://www.calculatorship.in/sitemap)
+
+## Sitemap
+https://www.calculatorship.in/sitemap.xml

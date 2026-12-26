@@ -1,0 +1,61 @@
+{
+  "calculator": "inflation-calculator",
+  "status": "UNVERIFIED-AGAINST-OLD-CODE",
+  "note": "inC.closest is not a function",
+  "cases": [
+    {
+      "name": "default",
+      "inputs": {},
+      "expected": {}
+    },
+    {
+      "name": "small",
+      "inputs": {
+        "scale": 0.1
+      },
+      "expected": {}
+    },
+    {
+      "name": "medium",
+      "inputs": {
+        "scale": 1
+      },
+      "expected": {}
+    },
+    {
+      "name": "large",
+      "inputs": {
+        "scale": 10
+      },
+      "expected": {}
+    },
+    {
+      "name": "zero_boundary",
+      "inputs": {
+        "value": 0
+      },
+      "expected": {}
+    },
+    {
+      "name": "min_boundary",
+      "inputs": {
+        "boundary": "min"
+      },
+      "expected": {}
+    },
+    {
+      "name": "max_boundary",
+      "inputs": {
+        "boundary": "max"
+      },
+      "expected": {}
+    },
+    {
+      "name": "edge_case",
+      "inputs": {
+        "edge": true
+      },
+      "expected": {}
+    }
+  ]
+}

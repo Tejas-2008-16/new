@@ -1,0 +1,17 @@
+name: Site Checks
+on:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test
+      - run: node tools/sync-partials.js --check
+      - run: node tools/generate-sitemap.js --check
+      - run: node tools/check-site.js
+      - run: node tools/check-vercel.js
