@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+defaults_in.json
+defaults_out.json
+.DS_Store
