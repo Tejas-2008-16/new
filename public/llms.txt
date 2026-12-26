@@ -1,0 +1,34 @@
+# Calculatorship
+
+> Eight free calculators for India that start from the answer. Every calculator prints its formula, its step-by-step working and the official source of any statutory figure. Educational use only; not investment, tax or legal advice.
+
+## Calculators
+
+- [Reverse EMI Calculator](https://www.calculatorship.in/reverse-emi-calculator): Enter a monthly EMI, an interest rate and a tenure to see the loan amount it supports — the EMI formula solved for the loan instead of the payment.
+- [Loan Prepayment Calculator](https://www.calculatorship.in/loan-prepayment-calculator): See how much interest an extra monthly payment saves and how many months it cuts from a loan.
+- [SIP Goal Calculator](https://www.calculatorship.in/sip-goal-calculator): Enter a target amount, a time horizon and an expected return to see the monthly SIP that reaches it, and how much of it is growth.
+- [Step-Up SIP Calculator](https://www.calculatorship.in/step-up-sip-calculator): See what a SIP becomes when the instalment rises by a fixed percentage every year, and how much the step-up adds.
+- [Lumpsum vs SIP Calculator](https://www.calculatorship.in/lumpsum-vs-sip-calculator): Compare investing an amount today against spreading the same amount as a monthly SIP, at the same rate and over the same period.
+- [Salary Hike Calculator](https://www.calculatorship.in/salary-hike-calculator): Turn a percentage hike into the new CTC, the new monthly salary and the extra in-hand pay after income tax.
+- [Gold Jewellery Price Calculator](https://www.calculatorship.in/gold-jewellery-price-calculator): Work out what a piece of gold jewellery should cost: the metal value by purity, making charges and 3% GST.
+- [Fuel Cost Calculator](https://www.calculatorship.in/fuel-cost-calculator): Enter the distance, your vehicle's mileage and the fuel price to get the cost of a trip and the cost per kilometre.
+
+## Guides
+
+- [How Much Loan Does an EMI of ₹25,000 Support?](https://www.calculatorship.in/guides/how-much-loan-does-an-emi-support): The EMI formula read backwards: the loan a ₹25,000 monthly payment supports at 8.5% over 20 years, and why it is far smaller than EMI × months.
+- [Loan Prepayment: What Does ₹2,000 Extra a Month Save?](https://www.calculatorship.in/guides/loan-prepayment-savings): How an extra monthly payment cuts a loan short, why the saving is much larger than the amount paid, and a worked ₹30 lakh example.
+- [What Monthly SIP Reaches ₹1 Crore in 15 Years?](https://www.calculatorship.in/guides/sip-goal-calculation): The SIP formula solved for the instalment: how much a month reaches a target, a worked ₹1 crore example, and how the answer moves with time and rate.
+- [Step-Up SIP: What Happens When Your Instalment Rises 10% a Year](https://www.calculatorship.in/guides/step-up-sip-explained): What a step-up SIP is, why it needs a month-by-month calculation, and a worked example showing what a 10% annual increase adds.
+- [Lumpsum vs SIP: Which Grows More Over 10 Years?](https://www.calculatorship.in/guides/lumpsum-vs-sip): The same amount invested at once against the same amount spread as a monthly SIP — the arithmetic, why the lumpsum wins on paper, and what the comparison hides.
+- [Salary Hike Calculator: What a 15% Hike Means in Hand](https://www.calculatorship.in/guides/salary-hike-calculation): How a percentage hike turns into a new CTC and a new monthly in-hand figure, a worked ₹12 lakh example, and why the in-hand rise is smaller than the hike.
+- [How Gold Jewellery Is Priced: 22K, Making Charges and GST](https://www.calculatorship.in/guides/gold-jewellery-price-calculation): The four parts of a gold jewellery price — metal value by purity, making charges, wastage and 3% GST — with a worked example.
+- [How to Calculate the Fuel Cost of a Trip](https://www.calculatorship.in/guides/fuel-cost-for-a-trip): The fuel cost formula, a worked example, cost per kilometre, and why the brochure mileage figure makes the estimate too optimistic.
+
+## Site
+
+- [About](https://www.calculatorship.in/about): what Calculatorship covers and what it does not do
+- [Author](https://www.calculatorship.in/author): who writes and checks the figures
+- [Editorial policy](https://www.calculatorship.in/editorial-policy): how formulas and statutory figures are sourced
+- [Corrections](https://www.calculatorship.in/corrections): how to report a mistake
+- [Disclaimer](https://www.calculatorship.in/disclaimer): estimates, not advice
+- [Sitemap](https://www.calculatorship.in/sitemap): every page
