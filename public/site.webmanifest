@@ -1,16 +1,21 @@
 {
   "name": "Calculatorship",
   "short_name": "Calculatorship",
-  "description": "Free calculators for India that show the working.",
+  "description": "Free online calculators for money, tax, salary, everyday maths, and more, with clear guides.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F6F0E4",
-  "theme_color": "#14496B",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F2F57",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }

@@ -1,0 +1,12 @@
+_workspace/
+_private/
+tools/
+tests/
+docs/
+src/
+.github/
+AGENTS.md
+GEMINI.md
+.agents/
+skills/
+node_modules/

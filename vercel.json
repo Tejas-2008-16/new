@@ -26,268 +26,78 @@
       "permanent": true
     },
     {
-      "source": "/sip-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/compound-interest-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/emi-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/fd-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/income-tax-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/in-hand-salary-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/gst-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/percentage-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/age-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/discount-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/lumpsum",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/cagr-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/simple-interest-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/inflation-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/scss-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/ssy-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/epf-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/nps-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/advance-tax-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/hra-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/gratuity-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
-      "source": "/date-difference-calculator",
-      "destination": "/calculators",
-      "permanent": true
-    },
-    {
       "source": "/sip",
-      "destination": "/calculators",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/how-sip-returns-are-calculated",
-      "destination": "/guides",
+      "source": "/sip.html",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/guides/how-sip-returns-are-calculated",
-      "destination": "/guides",
+      "source": "/gratuity-calculation-tax-exemption-india",
+      "destination": "/gratuity-calculator",
       "permanent": true
     },
     {
-      "source": "/compound-interest-formula-explained",
-      "destination": "/guides",
+      "source": "/hra-exemption-calculation-india",
+      "destination": "/hra-calculator",
       "permanent": true
     },
     {
-      "source": "/guides/compound-interest-formula-explained",
-      "destination": "/guides",
+      "source": "/hra-exemption-rent-paid-to-parents-india",
+      "destination": "/hra-calculator",
       "permanent": true
     },
     {
-      "source": "/how-emi-is-calculated",
-      "destination": "/guides",
+      "source": "/the-power-of-compounding",
+      "destination": "/compound-interest-calculator",
       "permanent": true
     },
     {
-      "source": "/guides/how-emi-is-calculated",
-      "destination": "/guides",
+      "source": "/nps-vs-mutual-funds",
+      "destination": "/nps-calculator",
       "permanent": true
     },
     {
-      "source": "/fd-interest-calculation",
-      "destination": "/guides",
+      "source": "/advance-tax-india-guide",
+      "destination": "/advance-tax-calculator",
       "permanent": true
     },
     {
-      "source": "/guides/fd-interest-calculation",
-      "destination": "/guides",
+      "source": "/sukanya-samriddhi-yojana-ssy-guide",
+      "destination": "/ssy-calculator",
       "permanent": true
     },
     {
-      "source": "/income-tax-slabs-fy-2026-27",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/income-tax-slabs-fy-2026-27",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/ctc-to-in-hand-salary",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/ctc-to-in-hand-salary",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/gst-from-total-bill-amount",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/gst-from-total-bill-amount",
-      "destination": "/guides",
+      "source": "/post-office-time-deposit-calculator",
+      "destination": "/blog",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-percentage",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-to-calculate-percentage",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/how-age-is-calculated",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-age-is-calculated",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/discount-and-sale-price",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/discount-and-sale-price",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/how-to-calculate-fuel-cost-for-a-trip",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-to-calculate-fuel-cost-for-a-trip",
-      "destination": "/guides",
+      "destination": "/blog",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-gold-jewellery-price",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-to-calculate-gold-jewellery-price",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/how-to-calculate-post-office-time-deposit-interest-and-maturity",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/guides/how-to-calculate-post-office-time-deposit-interest-and-maturity",
-      "destination": "/guides",
+      "destination": "/blog",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-gst-from-total-bill-amount",
-      "destination": "/guides",
+      "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/guides/how-to-calculate-gst-from-total-bill-amount",
-      "destination": "/guides",
+      "source": "/how-to-calculate-post-office-time-deposit-interest-and-maturity",
+      "destination": "/blog",
       "permanent": true
     },
     {
-      "source": "/blog",
-      "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/blog.html",
-      "destination": "/guides",
+      "source": "/how-to-calculate-fuel-cost-for-a-trip",
+      "destination": "/blog",
       "permanent": true
     }
   ],
@@ -300,21 +110,51 @@
           "value": "max-age=31536000; includeSubDomains"
         },
         {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://static.cloudflareinsights.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://cloudflareinsights.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://www.google.com;"
         }
       ]
     },
     {
-      "source": "/(.*)\\.(css|js|svg|png|jpg|webp|ico|woff2)$",
+      "source": "/admin-cp/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js|webp|svg|png|ico|woff2|jpg)$",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*\\.html|[^.]*)$",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }
