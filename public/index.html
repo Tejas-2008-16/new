@@ -12,9 +12,13 @@
   <meta property="og:url" content="https://www.calculatorship.in/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculatorship">
-  <meta property="og:image" content="https://www.calculatorship.in/og-image.jpg">
+  <meta property="og:image" content="https://www.calculatorship.in/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Calculatorship — free calculators that show the working">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.calculatorship.in/og/home.png">
   <meta name="twitter:description" content="Free online calculators for India — BMI, PPF, RD, home loan eligibility, pregnancy due date, CGPA, salary hike and loan prepayment.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
@@ -73,6 +77,7 @@
             </div>
           </div>
         </li>
+        <li><a href="/blog">Guides</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
@@ -94,85 +99,139 @@
     <a class="calc-strip-link" href="/loan-prepayment-calculator">Prepayment</a>
   </div>
 </nav>
-  <main id="main-content" class="container">
-    <h1>Free online calculators that show their working</h1>
-    <p class="lead">Eight free calculators for India. Put your numbers in and the site writes the whole calculation out on a sheet of paper — the formula, your numbers in it, and the answer.</p>
+      <main id="main-content" class="container">
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <p class="home-kicker">Free calculators for India</p>
+        <h1>Free calculators that show the working</h1>
+        <p class="hero-lead">Eight calculators. Put your numbers in and the page writes the whole sum out on a sheet of paper — the formula, your numbers in it, and the answer.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/calculators">Browse the calculators</a>
+          <a class="btn btn-secondary" href="/ppf-calculator">Open the PPF calculator</a>
+        </div>
+      </div>
 
-    <section class="section">
-      <h2>All calculators</h2>
-      <div class="grid grid-3">
-        <a class="card calc-card" href="/bmi-calculator">
-          <span class="calc-card-title">BMI Calculator</span>
-          <span class="calc-card-desc">Body mass index from height and weight, with your category..</span>
+      <figure class="home-hero-paper">
+        <div class="paper" aria-hidden="true">
+          <div class="paper-head">
+            <span class="paper-kicker">The working</span>
+          </div>
+          <ol class="paper-lines" id="paper-lines" data-autoplay>
+            <li class="paper-line is-shown is-done"><span class="paper-step">1</span><span class="paper-text">Yearly deposit ₹1,50,000 at 7.1% compounded once a year</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">2</span><span class="paper-text">Year 1: (₹0 + ₹1,50,000) × 1.071 = ₹1,60,650</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">3</span><span class="paper-text">Year 2: (₹1,60,650 + ₹1,50,000) × 1.071 = ₹3,32,706</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">4</span><span class="paper-text">The same step repeats for 15 years</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">5</span><span class="paper-text">Maturity = ₹40,68,209</span></li>
+          </ol>
+        </div>
+        <figcaption>What the PPF calculator writes under your result.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section reveal" id="calculators">
+      <h2>Eight calculators</h2>
+      <p class="lead">Each card is the question the calculator answers.</p>
+      <div class="home-cards">
+        <a class="card home-card" href="/bmi-calculator">
+          <span class="home-card-tag">Health</span>
+          <span class="home-card-title">BMI Calculator</span>
+          <p class="home-card-q">What is my body mass index?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
-        <a class="card calc-card" href="/ppf-calculator">
-          <span class="calc-card-title">PPF Calculator</span>
-          <span class="calc-card-desc">PPF maturity from yearly deposit, rate and tenure..</span>
+        <a class="card home-card" href="/pregnancy-due-date-calculator">
+          <span class="home-card-tag">Health</span>
+          <span class="home-card-title">Pregnancy Due Date Calculator</span>
+          <p class="home-card-q">When is my due date?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
-        <a class="card calc-card" href="/rd-calculator">
-          <span class="calc-card-title">RD Calculator</span>
-          <span class="calc-card-desc">Recurring deposit maturity with quarterly compounding..</span>
+        <a class="card home-card" href="/ppf-calculator">
+          <span class="home-card-tag">Savings</span>
+          <span class="home-card-title">PPF Calculator</span>
+          <p class="home-card-q">What will my PPF be worth after 15 years?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
-        <a class="card calc-card" href="/home-loan-eligibility-calculator">
-          <span class="calc-card-title">Home Loan Eligibility Calculator</span>
-          <span class="calc-card-desc">How much home loan your income and FOIR support..</span>
+        <a class="card home-card" href="/rd-calculator">
+          <span class="home-card-tag">Savings</span>
+          <span class="home-card-title">RD Calculator</span>
+          <p class="home-card-q">What will my recurring deposit mature at?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
-        <a class="card calc-card" href="/pregnancy-due-date-calculator">
-          <span class="calc-card-title">Pregnancy Due Date Calculator</span>
-          <span class="calc-card-desc">Due date from your last period date and cycle length..</span>
+        <a class="card home-card" href="/home-loan-eligibility-calculator">
+          <span class="home-card-tag">Loans</span>
+          <span class="home-card-title">Home Loan Eligibility Calculator</span>
+          <p class="home-card-q">How much home loan can my income support?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
-        <a class="card calc-card" href="/cgpa-calculator">
-          <span class="calc-card-title">CGPA Calculator</span>
-          <span class="calc-card-desc">CGPA to percentage with the CBSE 9.5 multiplier..</span>
+        <a class="card home-card" href="/loan-prepayment-calculator">
+          <span class="home-card-tag">Loans</span>
+          <span class="home-card-title">Loan Prepayment Calculator</span>
+          <p class="home-card-q">How much interest does an extra payment save?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
-        <a class="card calc-card" href="/salary-hike-calculator">
-          <span class="calc-card-title">Salary Hike Calculator</span>
-          <span class="calc-card-desc">New CTC and monthly increase from a hike percentage..</span>
+        <a class="card home-card" href="/salary-hike-calculator">
+          <span class="home-card-tag">Salary & Study</span>
+          <span class="home-card-title">Salary Hike Calculator</span>
+          <p class="home-card-q">What does a hike do to my CTC?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
-        <a class="card calc-card" href="/loan-prepayment-calculator">
-          <span class="calc-card-title">Loan Prepayment Calculator</span>
-          <span class="calc-card-desc">Interest and months saved by paying a little extra..</span>
+        <a class="card home-card" href="/cgpa-calculator">
+          <span class="home-card-tag">Salary & Study</span>
+          <span class="home-card-title">CGPA Calculator</span>
+          <p class="home-card-q">What is my CGPA in percentage?</p>
+          <span class="home-card-go">Open &rarr;</span>
         </a>
       </div>
     </section>
 
-    <section class="section">
-      <h2>How this site works</h2>
-      <div class="grid grid-3">
-        <div class="card">
-          <span class="calc-card-title">The working is shown</span>
-          <p>Every calculator prints the formula it uses and then writes out the arithmetic with your own numbers, line by line, on the paper below the result.</p>
+    <section class="section reveal" id="guides">
+      <h2>Guides</h2>
+      <div class="home-split">
+        <div>
+          <p class="lead">Guides work through one calculation at a time, by hand — the same numbers the calculators use, written out in full.</p>
+          <p>Each guide takes a single question, shows the formula, works an example step by step, and says what the answer leaves out.</p>
+          <a class="btn btn-secondary" href="/blog">Read the guides</a>
         </div>
-        <div class="card">
-          <span class="calc-card-title">Sources are dated</span>
-          <p>Where a number comes from the government — a PPF rate, a tax rule — the page says where it came from and when it was last checked.</p>
-        </div>
-        <div class="card">
-          <span class="calc-card-title">Estimates, not advice</span>
-          <p>Every calculator lists its assumptions and its limits. Results are for education only and are not investment, tax or medical advice.</p>
+        <div class="home-points home-points-stack">
+          <div class="home-point">
+            <h3>One question</h3>
+            <p>A guide answers the question in its title, the way a calculator page does.</p>
+          </div>
+          <div class="home-point">
+            <h3>The sum, step by step</h3>
+            <p>The same working the calculator writes on its paper, with the numbers spelled out.</p>
+          </div>
+          <div class="home-point">
+            <h3>Where the rule comes from</h3>
+            <p>Every rate or rule is named, dated and linked to the official page.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>Browse by category</h2>
-      <ul class="calc-directory-list">
-        <li><a href="/calculators#health">Health</a><span>BMI, Due date</span></li>
-        <li><a href="/calculators#savings">Savings</a><span>PPF, RD</span></li>
-        <li><a href="/calculators#loans">Loans</a><span>Loan eligibility, Prepayment</span></li>
-        <li><a href="/calculators#salary-and-study">Salary & Study</a><span>CGPA, Salary hike</span></li>
-      </ul>
-    </section>
-
-    <section class="author-box" aria-label="About the creator">
-      <img class="author-box-img" src="/assets/img/author-400.jpg" alt="Portrait of Tejas Waghmare, creator of Calculatorship" width="72" height="72">
-      <div class="author-box-body">
-        <h3>About the creator</h3>
-        <p>Built by Tejas Waghmare, an independent web developer creating simple and useful online calculators for everyday tasks.</p>
-        <div class="author-box-links">
-          <a href="/about">About the creator</a>
-          <a href="mailto:tejascopywrites@gmail.com?subject=Calculatorship%20mistake%20report">Report a mistake</a>
+    <section class="section reveal" id="about">
+      <h2>About Calculatorship</h2>
+      <div class="home-split">
+        <div>
+          <p>Calculatorship is a small, free site with eight calculators for India — health, savings, loans, and salary and study. No sign-up, no account, and every sum is done in your own browser.</p>
+          <p>Each calculator prints the formula it uses and then writes the arithmetic out with your numbers, line by line, on the paper under the result. Where a number comes from the government, the page says where it came from and when it was last checked.</p>
+          <p>Results are estimates for education, not advice. Every calculator lists what it assumes and what it leaves out.</p>
+          <div class="hero-actions">
+            <a class="btn btn-secondary" href="/about">About the creator</a>
+            <a class="btn btn-secondary" href="/sitemap">Sitemap</a>
+          </div>
         </div>
+
+        <section class="author-box" aria-label="About the creator">
+          <img class="author-box-img" src="/assets/img/author-400.jpg" alt="Portrait of Tejas Waghmare, creator of Calculatorship" width="72" height="72">
+          <div class="author-box-body">
+            <h3>About the creator</h3>
+            <p>Built by Tejas Waghmare, an independent web developer creating simple and useful online calculators for everyday tasks.</p>
+            <div class="author-box-links">
+              <a href="/about">About the creator</a>
+              <a href="mailto:tejascopywrites@gmail.com?subject=Calculatorship%20mistake%20report">Report a mistake</a>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -182,7 +241,7 @@
   <div class="container">
     <div class="footer-top">
       <img src="/logo-white.svg" alt="Calculatorship" width="160" height="29">
-      <p>Simple and useful calculators for everyday tasks. Educational use only.</p>
+      <p>Eight free calculators for India. Every one shows its formula and its working. Estimates only, not advice.</p>
     </div>
     <div class="footer-grid">
       <div class="footer-col">
@@ -216,10 +275,12 @@
       <div class="footer-col">
         <h3>Company</h3>
         <ul>
+          <li><a href="/blog">Guides</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li><a href="/editorial-policy">Editorial Policy</a></li>
           <li><a href="/corrections">Corrections</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -240,5 +301,6 @@
 </footer>
 <!-- @endpartial:footer -->
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/paper.js" defer></script>
 </body>
 </html>

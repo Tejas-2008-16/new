@@ -54,7 +54,6 @@ test('the retired calculators and articles are gone from every page', () => {
     for (const slug of RETIRED) {
       assert.equal(html.includes('href="/' + slug + '"'), false, f + ': still links to /' + slug);
     }
-    assert.equal(html.includes('href="/blog"'), false, f + ': still links to /blog');
   }
   for (const slug of RETIRED) {
     assert.equal(fs.existsSync(path.join(PUBLIC, slug + '.html')), false, slug + '.html should be deleted');
@@ -69,7 +68,7 @@ test('sitemap.xml lists every calculator and nothing retired', () => {
   for (const slug of RETIRED) {
     assert.equal(xml.includes('/' + slug + '</loc>'), false, slug + ' still in sitemap');
   }
-  assert.equal((xml.match(/<loc>/g) || []).length, 19, 'sitemap should hold 19 URLs');
+  assert.equal((xml.match(/<loc>/g) || []).length, 20, 'sitemap should hold 20 URLs');
 });
 
 test('llms.txt lists the eight calculators', () => {
@@ -86,4 +85,21 @@ test('the header, strip and footer point at the new calculators only', () => {
     assert.ok(header.includes('href="/' + slug + '"'), slug + ' missing from header');
     assert.ok(strip.includes('href="/' + slug + '"'), slug + ' missing from the calc strip');
   }
+});
+
+test('every calculator has its own Open Graph image and it exists', () => {
+  const seen = new Set();
+  for (const slug of CALCS) {
+    const html = fs.readFileSync(path.join(PUBLIC, slug + '.html'), 'utf8');
+    const m = html.match(/<meta property="og:image" content="([^"]+)">/);
+    assert.ok(m, slug + ': og:image missing');
+    assert.ok(m[1].endsWith('/og/' + slug + '.png'), slug + ': og:image should be its own card');
+    assert.ok(!seen.has(m[1]), slug + ': og:image must be unique');
+    seen.add(m[1]);
+    const file = m[1].replace('https://www.calculatorship.in/', '');
+    assert.ok(fs.existsSync(path.join(PUBLIC, file)), slug + ': og image file missing: ' + file);
+    assert.match(html, new RegExp('<meta name="twitter:image" content="[^"]+/og/' + slug + '\\.png">'));
+  }
+  const home = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
+  assert.match(home, /og:image" content="https:\/\/www\.calculatorship\.in\/og\/home\.png"/);
 });

@@ -70,8 +70,11 @@
       var b = buildLine(i);
       listEl.appendChild(b.li);
 
-      /* The class is added on the next frame so the slide transition runs. */
-      root.requestAnimationFrame(function () { b.li.classList.add('is-shown'); });
+      /* Read the layout once, then add the class: the line still slides in
+         (the browser sees the change between two style calculations) and the
+         text is never left invisible if animation frames are paused. */
+      void b.li.offsetWidth;
+      b.li.classList.add('is-shown');
 
       var chars = 0;
       typeTimer = setInterval(function () {
@@ -101,6 +104,15 @@
     replayBtn = document.getElementById('paper-replay');
     if (replayBtn) {
       replayBtn.addEventListener('click', function () { play(lastLines); });
+    }
+
+    /* The home page's sample sheet has data-autoplay: its lines are already
+       in the HTML, so read them back and type them once on arrival. */
+    if (listEl && listEl.hasAttribute('data-autoplay')) {
+      var lines = [];
+      var items = listEl.querySelectorAll('.paper-text');
+      for (var i = 0; i < items.length; i++) lines.push(items[i].textContent.trim());
+      if (lines.length) setTimeout(function () { play(lines); }, 260);
     }
   }
 

@@ -176,3 +176,33 @@ document.addEventListener('click', function (e) {
     next.style.display = hasVisible ? '' : 'none';
   });
 });
+
+/* ---- 6. Page transitions -------------------------------------------------
+   Fade the page out, then follow the link. Skipped for new-tab clicks,
+   in-page anchors, downloads and external links, and for readers who asked
+   for reduced motion. On a back/forward navigation (bfcache) the leaving
+   class is removed again so the page is not left invisible. */
+(function () {
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  window.addEventListener('pageshow', function () {
+    document.body.classList.remove('is-leaving');
+  });
+
+  if (reduce) return;
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) === '#') return;
+    if (a.hostname && a.hostname !== window.location.hostname) return;
+
+    e.preventDefault();
+    document.body.classList.add('is-leaving');
+    window.setTimeout(function () { window.location.href = a.href; }, 160);
+  });
+}());
