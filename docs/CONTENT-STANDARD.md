@@ -1,19 +1,32 @@
 # Calculatorship Content Standard
 
-1. **Unique, Useful Text:** Every sentence must be true, useful to someone using the calculator, and specific to its page. No padding. No paragraph that could be pasted onto another calculator by changing the name.
-2. **No Repeated Boilerplate:** Remove every instance of the repeated `"Use this ... Calculator to compare scenarios..."` paragraph and any other shared boilerplate except the one-line educational disclaimer.
-3. **Plain English:** Explain jargon on first use. Use descriptive `<h2>` headings phrased as questions users ask.
-4. **Sources of Truth:** Only state rules, rates, and limits that come from (1) the engine's real behaviour (`calc-core.js`), (2) textbook definitions, or (3) `rates.js`. Where a rule varies, say it varies and link to the official plain domain (`incometax.gov.in`, `epfindia.gov.in`, `indiapost.gov.in`, `npstrust.org.in`, `rbi.org.in`, `amfiindia.com`, `sebi.gov.in`, `gst.gov.in`) with `rel="noopener"`.
-5. **Engine-Generated Numbers:** Worked examples in `<!-- BEGIN generated: worked-example --> ... <!-- END generated -->` are generated from `calc-core.js` via `tools/generate-examples.js` and verified by `tests/content-numbers.test.js`.
-6. **11-Part Calculator Structure:**
-   1. `<h1>` + one-sentence intro + 40–60 word direct answer
-   2. Calculator with pre-rendered default result, short note, and Assumptions & risks box
-   3. How to use this calculator (numbered, naming real fields, units, ranges)
-   4. How the calculation works, step by step (formula, symbols table, conventions, engine-generated worked example)
-   5. Reading your result
-   6. More examples (2–3 engine-generated input sets)
-   7. What this calculator does not include
-   8. Common mistakes (4–6 specific mistakes)
-   9. How this differs from related calculators
-   10. FAQ (5–6 unique questions, 40–80 word answers, synced with `FAQPage` JSON-LD)
-   11. Related calculators (3–4 genuinely related tools) + disclaimer line
+How the text on a calculator page is written. Applies to the eight calculators.
+
+1. **One page, one question.** The `<h1>` is the calculator's name. The first
+   paragraph answers the question with real numbers (the "direct answer" callout).
+2. **The working is the content.** Every page must show the formula, then the
+   same formula with the numbers in it. `calc-core.js` produces the numbers;
+   `paper.js` writes them onto the paper under the result.
+3. **Every number must be true.** Numbers come from one of three places:
+   (1) the maths in `calc-core.js`, (2) a textbook definition, (3) a government
+   rate the page says it took from the official site (`indiapost.gov.in`,
+   `incometax.gov.in`, `rbi.org.in`, `cbic.gov.in`) with `rel="noopener"`.
+4. **Say the limits.** Every page carries an "Assumptions & Limitations" list
+   and a one-line disclaimer under the result. Estimates only — never advice.
+5. **No boilerplate.** No paragraph that could be pasted onto another
+   calculator by changing the name. The only repeated text is the site-wide
+   disclaimer and the byline.
+6. **Plain English.** Explain a term the first time it appears. Headings are
+   questions or short statements a reader would recognise.
+7. **Page skeleton:**
+   1. breadcrumb, `<h1>`, byline, direct-answer callout
+   2. disclaimer note
+   3. the calculator (form + result card)
+   4. the working paper
+   5. How This Is Calculated (formula box + explanation)
+   6. Worked Example
+   7. Assumptions & Limitations
+   8. Frequently Asked Questions (4–5, also in the FAQPage JSON-LD)
+   9. Related Calculators, disclaimer note, author box
+8. **Dates.** The byline says "Last updated <Month Year>". Change it when the
+   page changes.

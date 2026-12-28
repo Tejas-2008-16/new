@@ -2764,51 +2764,106 @@ article.content-section .callout {
 }
 
 /* ==========================================================================
-   14. Calculator redesign — the "ledger" calculator
+   27. The working paper — animated calculation sheet
    --------------------------------------------------------------------------
-   A visual refresh of the calculator shell only. It adds no new colours:
-   every value comes from the tokens declared at the top of this file, so
-   the site's green theme is unchanged.
+   Under every calculator is a sheet of ruled paper. When the numbers change,
+   paper.js types the working onto it line by line: the formula first, then
+   the same formula with your numbers in it, then the answer.
 
-   What it does:
-     - turns the input card into a numbered checklist (CSS counter)
-     - sets the typed values in the monospace face used for results
-     - turns each result line into a small tile instead of a divider row
-     - adds the .calc-tools bar (formula chip + copy button) that calc-ui.js
-       injects under the result
+   Colours come from the tokens at the top of this file — nothing new.
    ========================================================================== */
 
-/* 14.1 — the input card becomes a numbered checklist ---------------------- */
-
-.calc-layout form.card {
-  counter-reset: calc-step;          /* each .field below increments this */
-  border-top: 3px solid var(--primary);
-  padding-top: var(--space-6);
+.paper-wrap {
+  margin: var(--space-8) 0;
 }
 
-.calc-layout form.card > h2 {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: var(--space-5);
-}
-
-.calc-layout form.card .field {
+.paper {
   position: relative;
-  padding-left: 46px;                /* room for the step badge */
-  counter-increment: calc-step;
-  margin-bottom: var(--space-5);
+  padding: var(--space-5) var(--space-6) var(--space-6) 62px;
+  background-color: var(--surface);
+  /* the ruled lines: one every 32px, matching .paper-text line-height */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--border) 31px,
+    var(--border) 32px
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transform: rotate(-0.35deg);          /* a sheet lying on the desk */
 }
 
-.calc-layout form.card .field::before {
-  content: counter(calc-step);
+/* the margin rule down the left, like a notebook page */
+.paper::before {
+  content: "";
   position: absolute;
-  left: 0;
   top: 0;
-  width: 30px;
-  height: 30px;
+  bottom: 0;
+  left: 44px;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.paper-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.paper-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.paper-replay {
+  padding: 4px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.paper-replay:hover {
+  background: var(--primary-soft);
+}
+
+.paper-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* one written line: step number + text. Starts hidden, paper.js reveals it. */
+.paper-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 32px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.paper-line.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.paper-step {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -2816,100 +2871,43 @@ article.content-section .callout {
   border: 1px solid var(--border-strong);
   color: var(--primary);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
-/* 14.2 — the values you type read like the answers you get back ---------- */
-
-.calc-layout form.card .field input[type="number"],
-.calc-layout form.card .field input[type="date"],
-.calc-layout form.card .field input[type="text"] {
+.paper-text {
   font-family: var(--font-mono);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.calc-layout form.card .field label {
-  font-size: var(--text-xs);
-  letter-spacing: 0.02em;
+  font-size: 0.88rem;
+  line-height: 32px;
   color: var(--ink-soft);
+  word-break: break-word;
 }
 
-/* 14.3 — each result line becomes a tile -------------------------------- */
-
-.calc-results-card .stat-grid {
-  gap: 10px;
-}
-
-.calc-results-card .stat-row {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 12px 14px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  border-bottom: 1px solid var(--border);
-}
-
-.calc-results-card .stat-row span {
-  font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.calc-results-card .stat-row strong {
-  font-size: 1.35rem;
-  line-height: 1.2;
-}
-
-.calc-results-card .calc-donut {
-  justify-self: center;
-  margin-bottom: var(--space-2);
-}
-
-/* 14.4 — the tools bar injected by calc-ui.js --------------------------- */
-
-.calc-tools {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px dashed var(--border-strong);
-}
-
-.calc-formula-chip {
-  margin: 0;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.5;
-  color: var(--ink-soft);
-  overflow-x: auto;
-}
-
-.calc-formula-chip span {
-  display: inline-block;
-  margin-right: 6px;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--primary-soft);
+/* the final line is the answer: heavier and in the site green */
+.paper-line:last-child .paper-text {
   color: var(--primary);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
-.calc-copy-btn {
-  align-self: flex-start;
-  min-height: 38px;
-  padding: 6px 14px;
-  font-size: var(--text-xs);
+.paper-line:last-child.is-done .paper-text {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
+}
+
+/* a small tick once a line has finished typing */
+.paper-line.is-done .paper-step {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .paper {
+    padding-left: 46px;
+    transform: none;
+  }
+  .paper::before {
+    left: 32px;
+  }
 }

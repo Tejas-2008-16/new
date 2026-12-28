@@ -1,20 +1,65 @@
-_workspace/
-_private/
+# ---------------------------------------------------------------------------
+# Calculatorship — .gitignore
+# Things that should never be committed. The site itself lives in public/;
+# tools/, tests/ and docs/ are developer files that .vercelignore keeps off
+# the live site.
+# ---------------------------------------------------------------------------
+
+# Dependencies
 node_modules/
+
+# Environment and secrets
 .env
 .env.*
+*.pem
+*.key
+
+# Vercel
 .vercel/
-*.log
+
+# OS and editor junk
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+*.swp
+*~
+
+# Logs and debug output
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Build / scratch output
+_workspace/
+_private/
+dist/
+.cache/
+tmp/
+temp/
+
+# Python (the docs say a few helper scripts exist)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Archives — never commit a zip of the site
 *.zip
 *.7z
+*.rar
+
+# One-off reports and notes written during a task
+CALCULATORSHIP_*.md
+*REPORT*.md
+*_report.md
+TODO.md
+NOTES.md
+
+# AI assistant / tooling notes
 AGENTS.md
 GEMINI.md
 .agents/
 skills/
-__pycache__/
-*.pyc
+.claude/
