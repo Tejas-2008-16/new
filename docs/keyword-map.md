@@ -22,6 +22,7 @@
 | :--- | :--- |
 | `/` | Home — "free online calculators" + the eight cards |
 | `/calculators` | Directory by category (Health, Savings, Loans, Salary & Study) |
+| `/blog` | Guides index — article cards go here as guides are written |
 | `/about`, `/contact` | Trust pages |
 | `/editorial-policy`, `/corrections` | How sources are checked, corrections log |
 | `/privacy`, `/terms`, `/disclaimer`, `/cookies` | Legal pages |

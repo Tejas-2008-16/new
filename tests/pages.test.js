@@ -54,7 +54,6 @@ test('the retired calculators and articles are gone from every page', () => {
     for (const slug of RETIRED) {
       assert.equal(html.includes('href="/' + slug + '"'), false, f + ': still links to /' + slug);
     }
-    assert.equal(html.includes('href="/blog"'), false, f + ': still links to /blog');
   }
   for (const slug of RETIRED) {
     assert.equal(fs.existsSync(path.join(PUBLIC, slug + '.html')), false, slug + '.html should be deleted');
@@ -69,7 +68,7 @@ test('sitemap.xml lists every calculator and nothing retired', () => {
   for (const slug of RETIRED) {
     assert.equal(xml.includes('/' + slug + '</loc>'), false, slug + ' still in sitemap');
   }
-  assert.equal((xml.match(/<loc>/g) || []).length, 19, 'sitemap should hold 19 URLs');
+  assert.equal((xml.match(/<loc>/g) || []).length, 20, 'sitemap should hold 20 URLs');
 });
 
 test('llms.txt lists the eight calculators', () => {
