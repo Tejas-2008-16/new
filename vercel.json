@@ -36,68 +36,168 @@
       "permanent": true
     },
     {
-      "source": "/gratuity-calculation-tax-exemption-india",
-      "destination": "/gratuity-calculator",
+      "source": "/lumpsum",
+      "destination": "/calculators",
       "permanent": true
     },
     {
-      "source": "/hra-exemption-calculation-india",
-      "destination": "/hra-calculator",
+      "source": "/cagr-calculator",
+      "destination": "/calculators",
       "permanent": true
     },
     {
-      "source": "/hra-exemption-rent-paid-to-parents-india",
-      "destination": "/hra-calculator",
+      "source": "/compound-interest-calculator",
+      "destination": "/calculators",
       "permanent": true
     },
     {
-      "source": "/the-power-of-compounding",
-      "destination": "/compound-interest-calculator",
+      "source": "/simple-interest-calculator",
+      "destination": "/calculators",
       "permanent": true
     },
     {
-      "source": "/nps-vs-mutual-funds",
-      "destination": "/nps-calculator",
+      "source": "/inflation-calculator",
+      "destination": "/calculators",
       "permanent": true
     },
     {
-      "source": "/advance-tax-india-guide",
-      "destination": "/advance-tax-calculator",
+      "source": "/scss-calculator",
+      "destination": "/calculators",
       "permanent": true
     },
     {
-      "source": "/sukanya-samriddhi-yojana-ssy-guide",
-      "destination": "/ssy-calculator",
+      "source": "/ssy-calculator",
+      "destination": "/calculators",
       "permanent": true
     },
     {
-      "source": "/post-office-time-deposit-calculator",
-      "destination": "/blog",
+      "source": "/nps-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/income-tax-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/advance-tax-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/hra-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/gratuity-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/gst-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/percentage-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/gold-jewellery-price-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/age-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/discount-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/fuel-cost-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/date-difference-calculator",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/calculators",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-percentage",
-      "destination": "/blog",
+      "destination": "/calculators",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-gold-jewellery-price",
-      "destination": "/blog",
+      "destination": "/calculators",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-gst-from-total-bill-amount",
-      "destination": "/blog",
+      "destination": "/calculators",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-post-office-time-deposit-interest-and-maturity",
-      "destination": "/blog",
+      "destination": "/calculators",
       "permanent": true
     },
     {
       "source": "/how-to-calculate-fuel-cost-for-a-trip",
-      "destination": "/blog",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/gratuity-calculation-tax-exemption-india",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/hra-exemption-calculation-india",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/hra-exemption-rent-paid-to-parents-india",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/the-power-of-compounding",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/nps-vs-mutual-funds",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/advance-tax-india-guide",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/sukanya-samriddhi-yojana-ssy-guide",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/post-office-time-deposit-calculator",
+      "destination": "/calculators",
       "permanent": true
     }
   ],

@@ -1,62 +1,31 @@
 # Calculatorship
 
-> Free all-purpose calculators for money, tax, salary, everyday maths, and more, with beginner-friendly guides.
+> Free online calculators for India — BMI, PPF, RD, home loan eligibility, pregnancy due date, CGPA, salary hike and loan prepayment. Every calculator shows its formula, its working and its assumptions.
 
-Calculatorship (https://www.calculatorship.in) provides 24 free, client-side calculators for money, tax, salary, everyday maths, and daily utilities, with stated formulas, assumptions, and worked examples. All results are estimates for educational use only and do not constitute financial, tax, or investment advice.
+Calculatorship (https://www.calculatorship.in) is a free, client-side calculator site. Eight calculators, all maths done in the browser, each one writing its working out on a sheet of paper — the formula, your numbers in it, and the answer. Results are estimates for educational use only.
 
-## Home & Calculator Hub
-- [SIP Calculator (Home)](https://www.calculatorship.in/): Estimate mutual fund SIP future value with optional annual step-up.
-- [All 24 Calculators](https://www.calculatorship.in/calculators): Directory of all calculators.
+## Health
+- [BMI Calculator](https://www.calculatorship.in/bmi-calculator): Body mass index from height and weight, with category and healthy weight range.
+- [Pregnancy Due Date Calculator](https://www.calculatorship.in/pregnancy-due-date-calculator): Due date from the first day of the last period and cycle length, using Naegele's rule.
 
-## Investing & Returns
-- [Lumpsum Calculator](https://www.calculatorship.in/lumpsum): Compounded future value of a one-time investment.
-- [CAGR Calculator](https://www.calculatorship.in/cagr-calculator): Compound Annual Growth Rate between initial and final values.
-- [Compound Interest Calculator](https://www.calculatorship.in/compound-interest-calculator): Compound interest with configurable compounding frequency.
-- [Simple Interest Calculator](https://www.calculatorship.in/simple-interest-calculator): Simple interest and maturity amount.
-- [Inflation Calculator](https://www.calculatorship.in/inflation-calculator): Future cost of living and purchasing power erosion.
+## Savings
+- [PPF Calculator](https://www.calculatorship.in/ppf-calculator): Public Provident Fund maturity from yearly deposit, rate and tenure.
+- [RD Calculator](https://www.calculatorship.in/rd-calculator): Recurring deposit maturity with quarterly compounding.
 
-## Loans, Deposits & Retirement
-- [EMI Calculator](https://www.calculatorship.in/emi-calculator): Monthly loan EMI, total interest, and optional prepayment impact.
-- [FD Calculator](https://www.calculatorship.in/fd-calculator): Fixed deposit maturity amount and interest earned.
-- [SCSS Calculator](https://www.calculatorship.in/scss-calculator): Senior Citizens Savings Scheme quarterly interest and maturity.
-- [SSY Calculator](https://www.calculatorship.in/ssy-calculator): Sukanya Samriddhi Yojana 21-year maturity estimate.
-- [EPF Calculator](https://www.calculatorship.in/epf-calculator): Employee Provident Fund corpus projection.
-- [NPS Calculator](https://www.calculatorship.in/nps-calculator): National Pension System corpus, lump-sum, and annuity estimate.
+## Loans
+- [Home Loan Eligibility Calculator](https://www.calculatorship.in/home-loan-eligibility-calculator): How much home loan an income, FOIR and existing EMIs support.
+- [Loan Prepayment Calculator](https://www.calculatorship.in/loan-prepayment-calculator): Interest and months saved by paying extra every month.
 
-## Tax & Salary
-- [Income Tax Calculator](https://www.calculatorship.in/income-tax-calculator): Old vs New Tax Regime comparison for FY 2025-26 / FY 2026-27.
-- [Advance Tax Calculator](https://www.calculatorship.in/advance-tax-calculator): Quarterly advance tax instalment schedule.
-- [HRA Calculator](https://www.calculatorship.in/hra-calculator): House Rent Allowance tax exemption under Old Regime.
-- [In-Hand Salary Calculator](https://www.calculatorship.in/in-hand-salary-calculator): Monthly take-home salary from CTC.
-- [Gratuity Calculator](https://www.calculatorship.in/gratuity-calculator): Gratuity estimate under the Payment of Gratuity Act.
-- [GST Calculator](https://www.calculatorship.in/gst-calculator): GST exclusive and inclusive calculation.
+## Salary & Study
+- [Salary Hike Calculator](https://www.calculatorship.in/salary-hike-calculator): New CTC, hike amount and monthly increase from a hike percentage.
+- [CGPA Calculator](https://www.calculatorship.in/cgpa-calculator): CGPA to percentage with the CBSE 9.5 multiplier.
 
-## Everyday & General
-- [Percentage Calculator](https://www.calculatorship.in/percentage-calculator): Find X% of a number, percentage change, ratio, and exam marks percentage.
-- [Gold Jewellery Price Calculator](https://www.calculatorship.in/gold-jewellery-price-calculator): Estimate gold jewellery bills with purity rate, net weight, making charges, and GST.
-- [Age Calculator](https://www.calculatorship.in/age-calculator): Calculate age in years, months, and days with next birthday countdown.
-- [Discount Calculator](https://www.calculatorship.in/discount-calculator): Calculate discount amount, final price, and optional stacked extra discount.
-- [Fuel Cost Calculator](https://www.calculatorship.in/fuel-cost-calculator): Estimate fuel needed and trip fuel cost from distance, mileage, and fuel price.
-- [Date Difference Calculator](https://www.calculatorship.in/date-difference-calculator): Count years, months, weeks, and days between two dates.
-
-## Guides & Articles
-- [Blog Index](https://www.calculatorship.in/blog): Hub of all Calculatorship everyday and personal finance guides.
-- [How Much Loan Does a ₹25,000 EMI Support?](https://www.calculatorship.in/how-much-loan-does-an-emi-support): The EMI formula read backwards: the loan a monthly payment supports at 8.5% over 20 years, and why it is far smaller than EMI × months.
-- [What Does ₹2,000 Extra a Month Save on a Loan?](https://www.calculatorship.in/loan-prepayment-savings): How an extra monthly payment cuts a loan short, why the saving is much larger than the amount paid, with a ₹30 lakh worked example.
-- [What a 15% Salary Hike Means in Hand](https://www.calculatorship.in/what-a-salary-hike-means-in-hand): How a percentage hike turns into a new CTC and a new monthly in-hand figure — and why the in-hand rise is smaller than the hike.
-- [Step-Up SIP: What Happens When Your SIP Rises 10% a Year](https://www.calculatorship.in/step-up-sip-explained): What a step-up SIP is, why it needs a month-by-month calculation, and what a 10% annual increase adds over 10 years.
-- [How to Calculate Age in Years, Months and Days](https://www.calculatorship.in/how-to-calculate-age): How an age calculator works: calendar subtraction instead of days ÷ 365, leap years, and a worked example.
-
-## Company & Legal
-- [About](https://www.calculatorship.in/about)
-- [Contact](https://www.calculatorship.in/contact)
-- [Editorial Policy](https://www.calculatorship.in/editorial-policy)
-- [Corrections Policy](https://www.calculatorship.in/corrections)
-- [Disclaimer](https://www.calculatorship.in/disclaimer)
-- [Privacy Policy](https://www.calculatorship.in/privacy)
-- [Terms of Use](https://www.calculatorship.in/terms)
-- [Cookie Policy](https://www.calculatorship.in/cookies)
-- [Sitemap](https://www.calculatorship.in/sitemap)
-
-## Sitemap
-https://www.calculatorship.in/sitemap.xml
+## Site
+- [Home](https://www.calculatorship.in/): All eight calculators.
+- [All calculators](https://www.calculatorship.in/calculators): Directory by category.
+- [About](https://www.calculatorship.in/about): Who runs Calculatorship.
+- [Contact](https://www.calculatorship.in/contact): Report a mistake.
+- [Editorial Policy](https://www.calculatorship.in/editorial-policy): How formulas and sources are checked.
+- [Corrections](https://www.calculatorship.in/corrections): Corrections log.
+- [Disclaimer](https://www.calculatorship.in/disclaimer): Estimates only, not advice.
+- [Privacy](https://www.calculatorship.in/privacy) · [Terms](https://www.calculatorship.in/terms) · [Cookies](https://www.calculatorship.in/cookies) · [Sitemap](https://www.calculatorship.in/sitemap)

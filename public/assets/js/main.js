@@ -1,7 +1,19 @@
-/* main.js — Accessible navigation, sticky header shadow, scroll reveal & count-up helper */
+/* ==========================================================================
+   main.js — shared page behaviour, loaded on every page.
+
+   Five small jobs, all of them about the page chrome rather than a calculator:
+     1. the mobile menu (open / close / Escape / aria-current on the current link)
+     2. a shadow on the sticky header once the page is scrolled
+     3. the scroll-reveal animation for .reveal elements
+     4. window.CalculatorshipMotion.countUp — the number count-up helper
+     5. the copy-email button, the calculator strip centring and the hub filter
+
+   Nothing here does calculator maths — that is calc-core.js.
+   ========================================================================== */
 document.documentElement.classList.add('js');
 
 document.addEventListener('DOMContentLoaded', function () {
+  /* ---- 1. Mobile menu --------------------------------------------------- */
   var toggle = document.getElementById('nav-toggle');
   var nav = document.getElementById('nav-wrap');
   if (toggle && nav) {
@@ -37,6 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  /* ---- 2. Sticky header: add a shadow once the page has scrolled -------- */
   var header = document.querySelector('.site-header');
   if (header) {
     window.addEventListener('scroll', function () {
@@ -44,6 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { passive: true });
   }
 
+  /* ---- 3. Scroll reveal: fade .reveal elements in as they come into view -- */
   var reveals = document.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -61,6 +75,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 
+/* ---- 4. Count-up: animate a number from 0 to its final value -----------
+   Used by result cards. Skips the animation if the reader prefers reduced
+   motion, or if the browser has no requestAnimationFrame. */
 window.CalculatorshipMotion = {
   countUp: function (el, target, fmt) {
     if (!el || !Number.isFinite(target)) return;
@@ -82,6 +99,7 @@ window.CalculatorshipMotion = {
 };
 
 
+/* ---- 5a. Copy-email button (contact page) ------------------------------- */
 document.addEventListener('DOMContentLoaded', function () {
   var copyEmailBtn = document.getElementById('doc-copy-email');
   if (copyEmailBtn && navigator.clipboard) {
@@ -96,6 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
+/* ---- 5b. Centre the active link in the horizontal calculator strip ----- */
 document.addEventListener('DOMContentLoaded', function () {
   var strip = document.querySelector('.calc-strip');
   var activeChip = strip ? strip.querySelector('.calc-strip-link.is-active') : null;
@@ -104,72 +123,7 @@ document.addEventListener('DOMContentLoaded', function () {
     strip.scrollLeft = Math.max(0, left);
   }
 
-  var main = document.getElementById('main-content');
-  var article = main ? main.querySelector(':scope > article.content-section') : null;
-  if (main && article) {
-    var headings = article.querySelectorAll('h2');
-    var tocItems = [];
-    for (var i = 0; i < headings.length; i++) {
-      var h = headings[i];
-      if (!h.id) {
-        h.id = 'sec-' + (i + 1) + '-' + h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
-      }
-      tocItems.push({ id: h.id, text: h.textContent.trim() });
-    }
-
-    var grid = document.createElement('div');
-    grid.className = 'article-editorial-grid';
-
-    var rightAside = document.createElement('aside');
-    rightAside.className = 'article-rail-right';
-    rightAside.setAttribute('aria-label', 'Table of Contents and Related Calculators');
-
-    var railHtml = '';
-    if (tocItems.length) {
-      railHtml += '<div class="article-rail-box"><p class="article-toc-title">On this page</p><ul class="article-toc-list">' +
-        tocItems.map(function (item) {
-          return '<li><a href="#' + item.id + '">' + item.text + '</a></li>';
-        }).join('') + '</ul></div>';
-
-      var mobileToc = document.createElement('details');
-      mobileToc.className = 'article-toc-mobile';
-      mobileToc.innerHTML = '<summary>On this page</summary><ul>' +
-        tocItems.map(function (item) {
-          return '<li><a href="#' + item.id + '">' + item.text + '</a></li>';
-        }).join('') + '</ul>';
-      main.insertBefore(mobileToc, article);
-    }
-
-    railHtml += '<div class="article-rail-box"><h3>Related Calculators</h3><ul class="article-rail-links">' +
-      '<li><a href="/percentage-calculator">Percentage Calculator</a></li>' +
-      '<li><a href="/gst-calculator">GST Calculator</a></li>' +
-      '<li><a href="/">SIP Calculator</a></li>' +
-      '<li><a href="/income-tax-calculator">Income Tax Calculator</a></li>' +
-      '<li><a href="/calculators">All Calculators</a></li>' +
-      '</ul></div>';
-
-    rightAside.innerHTML = railHtml;
-
-    main.insertBefore(grid, article);
-    grid.appendChild(article);
-    grid.appendChild(rightAside);
-
-    if (tocItems.length && 'IntersectionObserver' in window) {
-      var tocLinks = rightAside.querySelectorAll('.article-toc-list a');
-      var observer = new IntersectionObserver(function (entries) {
-        for (var j = 0; j < entries.length; j++) {
-          if (entries[j].isIntersecting) {
-            var activeId = entries[j].target.id;
-            for (var k = 0; k < tocLinks.length; k++) {
-              tocLinks[k].classList.toggle('is-active', tocLinks[k].getAttribute('href') === '#' + activeId);
-            }
-          }
-        }
-      }, { rootMargin: '-80px 0px -70% 0px' });
-      for (var m = 0; m < headings.length; m++) observer.observe(headings[m]);
-    }
-  }
-
+  /* ---- 5c. Category filter buttons on the calculators hub -------------- */
   var hubFilters = document.querySelector('.hub-filters');
   var hubGrids = document.querySelectorAll('.hub-grid, .grid');
   if (hubFilters && hubGrids.length) {

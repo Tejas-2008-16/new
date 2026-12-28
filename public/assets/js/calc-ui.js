@@ -1,18 +1,35 @@
-/* calc-ui.js — Shared UI controller for Calculatorship calculators (19 core + standalone gold-jewellery-calc.js) */
+/* ==========================================================================
+   calc-ui.js — the shared UI controller every calculator uses.
+
+   A calculator page calls CalculatorshipUI.init(config) once. The config is
+   written in public/assets/js/pages/<slug>.js and has four parts:
+
+       readInputs(form)      -> the form's values as a plain object
+       compute(values)       -> calls the matching function in calc-core.js
+       renderResults(out)    -> the HTML for the result card
+       working(values, out)  -> the lines typed onto the paper by paper.js
+
+   This file handles everything else: formatting rupees the Indian way,
+   keeping the sliders in step with the number boxes, restoring values from
+   the URL, the share link, the donut chart, and the error message.
+   ========================================================================== */
 (function (root) {
   var inrFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
   var inrPaiseFormatter = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+  /* ₹12,34,567 — Indian digit grouping, no paise. */
   function formatINR(num) {
     if (!Number.isFinite(num)) return '—';
     return '\u20B9' + inrFormatter.format(Math.round(num));
   }
 
+  /* The same, with two decimals — for prices that have paise. */
   function formatINRPaise(num) {
     if (!Number.isFinite(num)) return '—';
     return '\u20B9' + inrPaiseFormatter.format(Math.round(num * 100) / 100);
   }
 
+  /* "₹40.68 lakh" style short label used under big numbers. */
   function formatMagnitude(num) {
     if (!Number.isFinite(num) || num < 1000) return '';
     if (num >= 1e7) return (num / 1e7).toFixed(2).replace(/\.00$/, '') + ' crore';
@@ -21,6 +38,7 @@
     return '';
   }
 
+  /* Paints the filled part of a range slider (the --progress variable). */
   function updateRangeProgress(range) {
     var min = parseFloat(range.min) || 0;
     var max = parseFloat(range.max) || 100;
@@ -30,6 +48,7 @@
     range.style.setProperty('--progress', pct.toFixed(2) + '%');
   }
 
+  /* Keeps each range slider and its number box in two-way sync. */
   function syncSliders(form) {
     var ranges = form.querySelectorAll('input[type="range"][data-sync]');
     for (var i = 0; i < ranges.length; i++) {
@@ -62,6 +81,7 @@
     }
   }
 
+  /* Writes "= ₹40.68 lakh" next to a number box while it is typed in. */
   function updateMagnitudeHint(input) {
     if (!input || input.type !== 'number') return;
     var id = (input.id || input.name || '').toLowerCase();
@@ -80,6 +100,7 @@
     hintEl.textContent = text ? formatINR(val) + ' (' + text + ')' : '';
   }
 
+  /* The two-colour donut chart shown above the result rows. */
   function renderDonutSvg(partA, partB, labelA, labelB) {
     var total = partA + partB;
     if (!Number.isFinite(total) || total <= 0) return '';
@@ -94,6 +115,7 @@
       '</svg>';
   }
 
+  /* If the page was opened with ?inp-rate=7.5 in the address, use those values. */
   function restoreFromUrl(form) {
     if (!root.URLSearchParams) return;
     var params = new URLSearchParams(root.location.search);
@@ -114,6 +136,7 @@
     });
   }
 
+  /* Builds the "share this result" link — the current inputs in the query string. */
   function buildShareUrl(form) {
     var params = new URLSearchParams();
     var els = form.querySelectorAll('input, select');
@@ -129,58 +152,8 @@
     return root.location.origin + root.location.pathname + '?' + params.toString();
   }
 
-  /* ------------------------------------------------------------------------
-     attachResultTools(resultsEl)
-     Adds a small footer to the result card: the formula the page explains
-     further down, plus a "Copy result" button. Runs once per page — the
-     results themselves are re-rendered on every input, this bar is not.
-     ------------------------------------------------------------------------ */
-  function attachResultTools(resultsEl) {
-    var card = resultsEl.closest ? resultsEl.closest('.calc-results-card') : null;
-    if (!card || card.querySelector('.calc-tools')) return;
-
-    var tools = document.createElement('div');
-    tools.className = 'calc-tools';
-
-    // The formula box lives in the article below the calculator. Repeat it
-    // next to the number so the working is visible where the result is.
-    var formulaEl = document.querySelector('.formula-box');
-    if (formulaEl && formulaEl.textContent.trim()) {
-      var chip = document.createElement('p');
-      chip.className = 'calc-formula-chip';
-      var tag = document.createElement('span');
-      tag.textContent = 'Formula';
-      chip.appendChild(tag);
-      chip.appendChild(document.createTextNode(formulaEl.textContent.trim()));
-      tools.appendChild(chip);
-    }
-
-    // Copy the visible result rows as plain text, one per line.
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'btn btn-secondary calc-copy-btn';
-    btn.textContent = 'Copy result';
-    btn.addEventListener('click', function () {
-      var rows = resultsEl.querySelectorAll('.stat-row');
-      var lines = [];
-      for (var i = 0; i < rows.length; i++) {
-        var label = rows[i].querySelector('span');
-        var value = rows[i].querySelector('strong');
-        if (label && value) lines.push(label.textContent.trim() + ': ' + value.textContent.trim());
-      }
-      var text = lines.join('\n') + '\n' + root.location.href;
-      if (root.navigator && root.navigator.clipboard && root.navigator.clipboard.writeText) {
-        root.navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = 'Copied';
-          root.setTimeout(function () { btn.textContent = 'Copy result'; }, 1600);
-        });
-      }
-    });
-    tools.appendChild(btn);
-
-    card.appendChild(tools);
-  }
-
+  /* Entry point. Wires the form, runs the first calculation and re-runs it on
+     every input change. Any error thrown by compute() is shown in #calc-error. */
   function initCalculator(config) {
     var form = document.getElementById('calc-form');
     var resultsEl = document.getElementById('calc-results');
@@ -210,13 +183,20 @@
           html += '<p class="calc-short-note">' + discMap[config.id] + '</p>';
         }
         resultsEl.innerHTML = html;
-        attachResultTools(resultsEl);
+
+        /* Hand the working lines to the paper animation when the page has one.
+           config.working(values, output) returns the lines; paper.js writes
+           them onto the sheet one at a time. */
+        if (typeof config.working === 'function' && root.CalculatorshipPaper) {
+          root.CalculatorshipPaper.update(config.working(values, output));
+        }
       } catch (err) {
         if (errorEl) {
           errorEl.textContent = err.message || 'Please enter valid numbers.';
           errorEl.hidden = false;
         }
         resultsEl.innerHTML = '<p class="calc-empty-state">Enter valid inputs to see your estimate.</p>';
+        if (root.CalculatorshipPaper) root.CalculatorshipPaper.update([]);
       }
     }
 
