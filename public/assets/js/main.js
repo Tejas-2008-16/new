@@ -206,3 +206,28 @@ document.addEventListener('click', function (e) {
     window.setTimeout(function () { window.location.href = a.href; }, 160);
   });
 }());
+
+/* ---- 7. Calculator finder in the header ----------------------------------
+   Reads the data-name on each link in the Calculators dropdown, then turns
+   the header search box into a jump-to: type "PPF", press Enter, land on the
+   PPF calculator. No match goes to the calculators page. */
+(function () {
+  var form = document.getElementById('header-find');
+  if (!form) return;
+  var input = form.querySelector('input');
+  var links = document.querySelectorAll('.nav-dropdown-menu a[data-name]');
+  var items = [];
+  for (var i = 0; i < links.length; i++) {
+    items.push({ name: links[i].getAttribute('data-name').toLowerCase(), url: links[i].getAttribute('href') });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = (input.value || '').trim().toLowerCase();
+    if (!q) { window.location.href = '/calculators'; return; }
+    for (var j = 0; j < items.length; j++) {
+      if (items[j].name.indexOf(q) !== -1) { window.location.href = items[j].url; return; }
+    }
+    window.location.href = '/calculators';
+  });
+}());

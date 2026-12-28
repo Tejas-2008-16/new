@@ -3112,3 +3112,171 @@ body.is-leaving {
   border-bottom: 0;
   padding-bottom: 0;
 }
+
+/* ==========================================================================
+   30. Menu bar
+   --------------------------------------------------------------------------
+   A quiet sticky bar: brand on the left, pill links in the middle, and a
+   small "find a calculator" box on the right. The page you are on gets the
+   green pill; everything else stays ink.
+   ========================================================================== */
+
+.site-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(140%) blur(10px);
+  -webkit-backdrop-filter: saturate(140%) blur(10px);
+}
+
+.header-inner {
+  min-height: 68px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-link:hover {
+  background-color: var(--bg-soft);
+  color: var(--primary);
+}
+
+/* The page you are on: a soft green pill (main.js sets aria-current). */
+.nav-links a[aria-current="page"] {
+  background-color: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Small caret after "Calculators", drawn with two borders. */
+.nav-link-drop::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  opacity: 0.7;
+}
+
+@media (min-width: 900px) {
+  .nav-dropdown-menu {
+    grid-template-columns: repeat(2, minmax(190px, 1fr));
+    gap: var(--space-3) var(--space-6);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .nav-dropdown-group a {
+    min-height: 32px;
+    padding: 2px 8px;
+    margin-left: -8px;
+    border-radius: 8px;
+  }
+
+  .nav-dropdown-group a:hover {
+    background-color: var(--bg-soft);
+  }
+}
+
+.nav-dropdown-all {
+  grid-column: 1 / -1;
+  margin-top: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* The calculator finder ---------------------------------------------------- */
+
+.header-find input {
+  width: 200px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background-color: var(--bg-soft);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.header-find input::placeholder {
+  color: var(--muted);
+}
+
+.header-find input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  background-color: #fff;
+}
+
+@media (max-width: 899px) {
+  .header-find input {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   31. Guides list (blog page and the homepage)
+   ========================================================================== */
+
+.guide-list {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 760px) {
+  .guide-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  text-decoration: none;
+  color: inherit;
+}
+
+.guide-card:hover {
+  border-color: var(--primary);
+}
+
+.guide-card-tag {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.guide-card-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.guide-card-summary {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.guide-card-go {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--primary);
+}

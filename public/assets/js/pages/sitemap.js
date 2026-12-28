@@ -36,6 +36,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   input.addEventListener('input', applyFilter);
 
+  /* Count the pages from the list itself on load, so the number can never
+     drift from the links above it. */
+  applyFilter();
+
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && document.activeElement !== input) {
       var tag = (document.activeElement && document.activeElement.tagName) || '';

@@ -16,6 +16,7 @@
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <!-- @partial:snippets-noads -->
 <!-- Google AdSense: lets Google show ads on this site and verifies site ownership for AdSense -->
@@ -38,45 +39,64 @@
 </head>
 <body>
   <!-- @partial:header -->
-<!-- header.html — Shared site header -->
+<!-- header.html — Shared site header: brand, menu and the calculator finder -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand-link" href="/" aria-label="Calculatorship Home">
+    <a class="brand-link" href="/" aria-label="Calculatorship home">
       <img src="/logo.svg" alt="Calculatorship" width="160" height="29">
     </a>
+
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-wrap">Menu</button>
+
     <nav class="nav-wrap" id="nav-wrap" aria-label="Primary navigation">
       <ul class="nav-links">
         <li class="nav-dropdown">
-          <a href="/calculators">Calculators</a>
+          <a class="nav-link nav-link-drop" href="/calculators">Calculators</a>
           <div class="nav-dropdown-menu" aria-label="Calculator categories">
             <div class="nav-dropdown-group">
               <p class="nav-dropdown-title">Health</p>
-              <a href="/bmi-calculator">BMI</a>
-              <a href="/pregnancy-due-date-calculator">Due date</a>
+              <a href="/bmi-calculator" data-name="BMI Calculator">BMI</a>
+              <a href="/pregnancy-due-date-calculator" data-name="Pregnancy Due Date Calculator">Due date</a>
             </div>
             <div class="nav-dropdown-group">
               <p class="nav-dropdown-title">Savings</p>
-              <a href="/ppf-calculator">PPF</a>
-              <a href="/rd-calculator">RD</a>
+              <a href="/ppf-calculator" data-name="PPF Calculator">PPF</a>
+              <a href="/rd-calculator" data-name="RD Calculator">RD</a>
             </div>
             <div class="nav-dropdown-group">
               <p class="nav-dropdown-title">Loans</p>
-              <a href="/home-loan-eligibility-calculator">Loan eligibility</a>
-              <a href="/loan-prepayment-calculator">Prepayment</a>
+              <a href="/home-loan-eligibility-calculator" data-name="Home Loan Eligibility Calculator">Loan eligibility</a>
+              <a href="/loan-prepayment-calculator" data-name="Loan Prepayment Calculator">Prepayment</a>
             </div>
             <div class="nav-dropdown-group">
-              <p class="nav-dropdown-title">Salary & Study</p>
-              <a href="/cgpa-calculator">CGPA</a>
-              <a href="/salary-hike-calculator">Salary hike</a>
+              <p class="nav-dropdown-title">Salary &amp; Study</p>
+              <a href="/salary-hike-calculator" data-name="Salary Hike Calculator">Salary hike</a>
+              <a href="/cgpa-calculator" data-name="CGPA Calculator">CGPA</a>
             </div>
+            <a class="nav-dropdown-all" href="/calculators">All eight calculators &rarr;</a>
           </div>
         </li>
-        <li><a href="/blog">Guides</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/contact">Contact</a></li>
+        <li><a class="nav-link" href="/blog">Guides</a></li>
+        <li><a class="nav-link" href="/about">About</a></li>
+        <li><a class="nav-link" href="/contact">Contact</a></li>
       </ul>
-      <a class="btn btn-primary" href="/calculators">Browse calculators</a>
+
+      <!-- Calculator finder: type a name, press Enter. main.js reads the
+           data-name values above and jumps to the matching calculator. -->
+      <form class="header-find" id="header-find" role="search" action="/calculators">
+        <label class="sr-only" for="calc-find">Find a calculator</label>
+        <input id="calc-find" name="q" type="search" list="calc-find-list" placeholder="Find a calculator" autocomplete="off">
+        <datalist id="calc-find-list">
+          <option value="BMI Calculator"></option>
+          <option value="Pregnancy Due Date Calculator"></option>
+          <option value="PPF Calculator"></option>
+          <option value="RD Calculator"></option>
+          <option value="Home Loan Eligibility Calculator"></option>
+          <option value="Loan Prepayment Calculator"></option>
+          <option value="Salary Hike Calculator"></option>
+          <option value="CGPA Calculator"></option>
+        </datalist>
+      </form>
     </nav>
   </div>
 </header>

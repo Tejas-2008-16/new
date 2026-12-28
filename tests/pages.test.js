@@ -68,7 +68,7 @@ test('sitemap.xml lists every calculator and nothing retired', () => {
   for (const slug of RETIRED) {
     assert.equal(xml.includes('/' + slug + '</loc>'), false, slug + ' still in sitemap');
   }
-  assert.equal((xml.match(/<loc>/g) || []).length, 20, 'sitemap should hold 20 URLs');
+  assert.equal((xml.match(/<loc>/g) || []).length, 23, 'sitemap should hold 23 URLs');
 });
 
 test('llms.txt lists the eight calculators', () => {
@@ -102,4 +102,26 @@ test('every calculator has its own Open Graph image and it exists', () => {
   }
   const home = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
   assert.match(home, /og:image" content="https:\/\/www\.calculatorship\.in\/og\/home\.png"/);
+});
+
+test('the three guides exist, are listed on the blog and in the sitemap', () => {
+  const guides = ['how-ppf-interest-is-calculated', 'how-to-read-your-bmi',
+                  'what-a-salary-hike-does-to-your-ctc'];
+  const blog = fs.readFileSync(path.join(PUBLIC, 'blog.html'), 'utf8');
+  const home = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
+  const xml = fs.readFileSync(path.join(PUBLIC, 'sitemap.xml'), 'utf8');
+  for (const slug of guides) {
+    assert.ok(fs.existsSync(path.join(PUBLIC, slug + '.html')), slug + '.html missing');
+    assert.ok(blog.includes('href="/' + slug + '"'), slug + ' not listed on the blog');
+    assert.ok(home.includes('href="/' + slug + '"'), slug + ' not listed on the homepage');
+    assert.ok(xml.includes('/' + slug + '</loc>'), slug + ' not in sitemap.xml');
+  }
+});
+
+test('the header has a calculator finder with every calculator in it', () => {
+  const header = fs.readFileSync(path.join(ROOT, 'src', 'partials', 'header.html'), 'utf8');
+  assert.ok(header.includes('id="header-find"'), 'header finder missing');
+  for (const slug of CALCS) {
+    assert.ok(header.includes('href="/' + slug + '"'), slug + ' missing from the header');
+  }
 });

@@ -1,21 +1,14 @@
 {
   "name": "Calculatorship",
   "short_name": "Calculatorship",
-  "description": "Free online calculators for money, tax, salary, everyday maths, and more, with clear guides.",
+  "description": "Free calculators for India that show their working — BMI, PPF, RD, home loan eligibility, pregnancy due date, CGPA, salary hike and loan prepayment.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#0F2F57",
+  "background_color": "#F6F8F6",
+  "theme_color": "#006B47",
   "icons": [
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

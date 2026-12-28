@@ -22,7 +22,10 @@
 | :--- | :--- |
 | `/` | Home — "free online calculators" + the eight cards |
 | `/calculators` | Directory by category (Health, Savings, Loans, Salary & Study) |
-| `/blog` | Guides index — article cards go here as guides are written |
+| `/blog` | Guides index — lists the three guides |
+| `/how-ppf-interest-is-calculated` | Guide: the PPF formula, year by year |
+| `/how-to-read-your-bmi` | Guide: BMI bands, Indian cut-offs, limits |
+| `/what-a-salary-hike-does-to-your-ctc` | Guide: hike % to new CTC |
 | `/about`, `/contact` | Trust pages |
 | `/editorial-policy`, `/corrections` | How sources are checked, corrections log |
 | `/privacy`, `/terms`, `/disclaimer`, `/cookies` | Legal pages |
