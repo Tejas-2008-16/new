@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FD Calculator: Fixed Deposit Maturity &amp; Interest</title>
+  <meta name="description" content="Work out the maturity value and interest on a fixed deposit from the amount, interest rate and tenure, compounded quarterly.">
+  <meta name="keywords" content="FD Calculator, FD Calculator India, free fd calculator, savings calculator">
+  <link rel="canonical" href="https://www.calculatorship.in/fd-calculator">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta property="og:title" content="FD Calculator: Fixed Deposit Maturity &amp; Interest">
+  <meta property="og:description" content="Work out the maturity value and interest on a fixed deposit from the amount, interest rate and tenure, compounded quarterly.">
+  <meta property="og:url" content="https://www.calculatorship.in/fd-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Calculatorship">
+  <meta property="og:image" content="https://www.calculatorship.in/og-image.jpg">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Work out the maturity value and interest on a fixed deposit from the amount, interest rate and tenure, compounded quarterly.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- @partial:snippets-ads -->
+<!-- Google AdSense: lets Google show ads on this site and verifies site ownership for AdSense -->
+<meta name="google-adsense-account" content="ca-pub-7598871729388798">
+<!-- Google Search Console: proves site ownership -->
+<meta name="google-site-verification" content="wI-yq01MPBD-S1JZtupXa2CAdSvWceD5Kv0FvPJFDM8">
+<!-- Google AdSense loader -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7598871729388798" crossorigin="anonymous"></script>
+<!-- Google Analytics 4: anonymous visit statistics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0C93Q0VBQP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0C93Q0VBQP');
+</script>
+<!-- @endpartial:snippets-ads -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"FD Calculator","url":"https://www.calculatorship.in/fd-calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"WebPage","name":"FD Calculator","url":"https://www.calculatorship.in/fd-calculator","description":"Work out the maturity value and interest on a fixed deposit from the amount, interest rate and tenure, compounded quarterly.","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.calculatorship.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://www.calculatorship.in/calculators"},{"@type":"ListItem","position":3,"name":"FD Calculator","item":"https://www.calculatorship.in/fd-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is FD maturity calculated?","acceptedAnswer":{"@type":"Answer","text":"With quarterly compounding: A = P × (1 + r ÷ 400)^(4t). ₹1,00,000 at 7% for 5 years gives ₹1,41,478."}},{"@type":"Question","name":"Do banks compound FD interest quarterly?","acceptedAnswer":{"@type":"Answer","text":"Most Indian banks do, for cumulative deposits. Some offer monthly or half-yearly compounding; check your bank's terms."}},{"@type":"Question","name":"Is FD interest taxable?","acceptedAnswer":{"@type":"Answer","text":"Yes. Interest is added to your income and taxed at your slab rate. TDS applies above the threshold — ₹40,000 a year, or ₹50,000 for senior citizens."}},{"@type":"Question","name":"What happens if I break the FD early?","acceptedAnswer":{"@type":"Answer","text":"Most banks charge a penalty of 0.5% to 1% on the applicable rate. The calculator assumes the deposit runs the full tenure."}},{"@type":"Question","name":"What is a tax-saving FD?","acceptedAnswer":{"@type":"Answer","text":"A 5-year tax-saving FD qualifies for deduction under Section 80C in the old tax regime, up to the overall limit. The interest is taxable."}},{"@type":"Question","name":"What is the minimum FD amount?","acceptedAnswer":{"@type":"Answer","text":"It varies by bank — many start at ₹1,000 for a regular FD and ₹10,000 for a tax-saving FD. The calculator accepts any amount."}},{"@type":"Question","name":"What is a cumulative FD?","acceptedAnswer":{"@type":"Answer","text":"A cumulative FD pays the interest at maturity, which is what this calculator models. A non-cumulative FD pays interest monthly or quarterly, so it does not compound."}}]}]}</script>
+</head>
+<body>
+  <!-- @partial:header -->
+<!-- header.html — Shared site header -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/" aria-label="Calculatorship Home">
+      <img src="/logo.svg" alt="Calculatorship" width="160" height="29">
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-wrap">Menu</button>
+    <nav class="nav-wrap" id="nav-wrap" aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li class="nav-dropdown">
+          <a href="/calculators">Calculators</a>
+          <div class="nav-dropdown-menu" aria-label="Calculator categories">
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Everyday</p>
+              <a href="/age-calculator">Age</a>
+              <a href="/percentage-calculator">Percentage</a>
+              <a href="/date-difference-calculator">Date Difference</a>
+              <a href="/discount-calculator">Discount</a>
+              <a href="/fuel-cost-calculator">Fuel Cost</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Health &amp; study</p>
+              <a href="/bmi-calculator">BMI</a>
+              <a href="/pregnancy-due-date-calculator">Pregnancy Due Date</a>
+              <a href="/cgpa-calculator">CGPA</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Loans</p>
+              <a href="/emi-calculator">EMI</a>
+              <a href="/home-loan-eligibility-calculator">Home Loan Eligibility</a>
+              <a href="/loan-prepayment-calculator">Loan Prepayment</a>
+              <a href="/simple-interest-calculator">Simple Interest</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Savings</p>
+              <a href="/compound-interest-calculator">Compound Interest</a>
+              <a href="/sip-calculator">SIP</a>
+              <a href="/step-up-sip-calculator">Step-Up SIP</a>
+              <a href="/lumpsum">Lumpsum</a>
+              <a href="/cagr-calculator">CAGR</a>
+              <a class="nav-dropdown-more" href="/calculators#savings">All 10 savings calculators &rarr;</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Tax &amp; salary</p>
+              <a href="/income-tax-calculator">Income Tax</a>
+              <a href="/in-hand-salary-calculator">In-Hand Salary</a>
+              <a href="/epf-calculator">EPF</a>
+              <a href="/gst-calculator">GST</a>
+              <a href="/salary-hike-calculator">Salary Hike</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="/calculators">All 27 calculators</a>
+    </nav>
+  </div>
+</header>
+<!-- @endpartial:header -->
+  <!-- @partial:calc-strip -->
+<nav class="calc-strip" aria-label="Calculators">
+  <div class="container calc-strip-inner">
+    <a class="calc-strip-link" href="/calculators">All</a>
+    <a class="calc-strip-link" href="/age-calculator">Age</a>
+    <a class="calc-strip-link" href="/percentage-calculator">Percentage</a>
+    <a class="calc-strip-link" href="/date-difference-calculator">Date Difference</a>
+    <a class="calc-strip-link" href="/discount-calculator">Discount</a>
+    <a class="calc-strip-link" href="/fuel-cost-calculator">Fuel Cost</a>
+    <a class="calc-strip-link" href="/bmi-calculator">BMI</a>
+    <a class="calc-strip-link" href="/pregnancy-due-date-calculator">Pregnancy Due Date</a>
+    <a class="calc-strip-link" href="/cgpa-calculator">CGPA</a>
+    <a class="calc-strip-link" href="/emi-calculator">EMI</a>
+    <a class="calc-strip-link" href="/home-loan-eligibility-calculator">Home Loan Eligibility</a>
+    <a class="calc-strip-link" href="/loan-prepayment-calculator">Loan Prepayment</a>
+    <a class="calc-strip-link" href="/simple-interest-calculator">Simple Interest</a>
+    <a class="calc-strip-link" href="/compound-interest-calculator">Compound Interest</a>
+    <a class="calc-strip-link" href="/sip-calculator">SIP</a>
+    <a class="calc-strip-link" href="/step-up-sip-calculator">Step-Up SIP</a>
+    <a class="calc-strip-link" href="/lumpsum">Lumpsum</a>
+    <a class="calc-strip-link" href="/cagr-calculator">CAGR</a>
+    <a class="calc-strip-link" href="/fd-calculator">FD</a>
+    <a class="calc-strip-link" href="/rd-calculator">RD</a>
+    <a class="calc-strip-link" href="/ppf-calculator">PPF</a>
+    <a class="calc-strip-link" href="/swp-calculator">SWP</a>
+    <a class="calc-strip-link" href="/goal-calculator">Goal</a>
+    <a class="calc-strip-link" href="/income-tax-calculator">Income Tax</a>
+    <a class="calc-strip-link" href="/in-hand-salary-calculator">In-Hand Salary</a>
+    <a class="calc-strip-link" href="/epf-calculator">EPF</a>
+    <a class="calc-strip-link" href="/gst-calculator">GST</a>
+    <a class="calc-strip-link" href="/salary-hike-calculator">Salary Hike</a>
+  </div>
+</nav>
+<!-- @endpartial:calc-strip -->
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/calculators">Calculators</a> &rsaquo; <span aria-current="page">FD Calculator</span>
+    </nav>
+    <h1>FD Calculator</h1>
+    <p class="byline-strip">Built by <a href="/about">Tejas Waghmare</a> &middot; Last updated 30 December 2026</p>
+    <div class="callout direct-answer">₹1,00,000 in an FD at 7% for 5 years, compounded quarterly, matures at ₹1,41,478 — ₹41,478 of interest.</div>
+
+    <noscript><p class="callout">JavaScript is required to run this interactive calculator. Please enable JavaScript in your browser.</p></noscript>
+
+    <p class="calc-disclaimer" role="note"><strong>Disclaimer:</strong> Results are estimates for educational purposes only. Actual returns, taxes, and charges depend on market conditions, official rates, and institutional rules. <a href="/disclaimer">Read full disclaimer</a>.</p>
+
+    <section class="calc-layout" aria-label="FD Calculator">
+      <form id="calc-form" class="card">
+        <h2>Inputs</h2>
+        <div class="field"><label for="inp-principal">Deposit amount (₹)</label><input id="inp-principal" name="principal" type="number" inputmode="decimal" value="100000" min="1000" step="1000" aria-describedby="calc-error" required></div>
+        <div class="field"><label for="inp-rate">Interest rate (% p.a.)</label><input id="inp-rate" name="rate" type="number" inputmode="decimal" value="7" min="1" max="15" step="0.05" aria-describedby="calc-error" required><input type="range" class="range-slider" data-sync="inp-rate" aria-label="Interest rate (% p.a.) slider" value="7" min="1" max="15" step="0.05"><div class="field-limits"><span>1</span><span>15</span></div></div>
+        <div class="field"><label for="inp-years">Tenure (years)</label><input id="inp-years" name="years" type="number" inputmode="decimal" value="5" min="0.5" max="20" step="0.5" aria-describedby="calc-error" required><input type="range" class="range-slider" data-sync="inp-years" aria-label="Tenure (years) slider" value="5" min="0.5" max="20" step="0.5"><div class="field-limits"><span>0.5</span><span>20</span></div></div>
+        <p id="calc-error" class="field-error" role="alert" hidden></p>
+        <button type="button" id="calc-reset" class="btn btn-secondary">Reset</button>
+      </form>
+      <div class="card calc-results-card">
+        <h2>Your result</h2>
+        <div id="calc-results" class="stat-grid" aria-live="polite"><div class="stat-row"><span>Maturity value</span><strong>₹1,41,478</strong></div><div class="stat-row"><span>Interest earned</span><strong>₹41,478</strong></div><div class="stat-row"><span>Deposit</span><strong>₹1,00,000</strong></div></div>
+      </div>
+    </section>
+
+    <!-- The working paper: paper.js writes the calculation onto it -->
+    <section class="paper-wrap" aria-label="Worked calculation">
+      <div class="paper" id="calc-paper">
+        <div class="paper-head">
+          <span class="paper-kicker">The working</span>
+          <button type="button" class="paper-replay" id="paper-replay" hidden>Replay</button>
+        </div>
+        <ol class="paper-lines" id="paper-lines"></ol>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>What this calculator works out</h2>
+      <p>This FD calculator works out the maturity value of a fixed deposit from the amount, the interest rate and the tenure, using quarterly compounding — the way most Indian banks do it.</p>
+
+      <h2>How to use the FD Calculator</h2>
+      <ol>
+        <li>Deposit amount (₹) — the sum you place in the FD.</li>
+        <li>Interest rate (% p.a.) — the rate the bank quotes.</li>
+        <li>Tenure (years) — the fixed period of the deposit.</li>
+      </ol>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">A = P × (1 + r ÷ 400)^(4 × t), where P is the deposit, r the annual rate in percent and t the years.</div>
+      <p>Quarterly compounding means the yearly rate is divided by 4 and the money earns it 4 times a year.</p>
+
+      <h2>Worked example</h2>
+      <p>₹1,00,000 at 7% for 5 years: 1.0175^20 = 1.4148; maturity ₹1,41,478; interest ₹41,478.</p>
+
+      <h2>Reading your result</h2>
+      <p>Maturity value is what the bank pays you at the end of the tenure. Interest is the growth on top of the deposit. A longer tenure or a higher rate both raise the maturity value.</p>
+
+      <h2>Assumptions &amp; limitations</h2>
+      <ul>
+        <li>Assumes quarterly compounding, the usual Indian bank convention.</li>
+        <li>Assumes the rate stays fixed for the whole tenure.</li>
+        <li>TDS and income tax on the interest are not deducted.</li>
+      </ul>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Using annual compounding — most Indian bank FDs compound quarterly.</li>
+        <li>Forgetting TDS: interest above ₹40,000 a year (₹50,000 for senior citizens) attracts 10% TDS.</li>
+        <li>Comparing the quoted rate with the post-tax return. At the 30% slab a 7% FD is about 4.9% after tax.</li>
+        <li>Withdrawing early: most banks charge a penalty of 0.5–1% on the rate.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details><summary>How is FD maturity calculated?</summary><p>With quarterly compounding: A = P × (1 + r ÷ 400)^(4t). ₹1,00,000 at 7% for 5 years gives ₹1,41,478.</p></details>
+        <details><summary>Do banks compound FD interest quarterly?</summary><p>Most Indian banks do, for cumulative deposits. Some offer monthly or half-yearly compounding; check your bank's terms.</p></details>
+        <details><summary>Is FD interest taxable?</summary><p>Yes. Interest is added to your income and taxed at your slab rate. TDS applies above the threshold — ₹40,000 a year, or ₹50,000 for senior citizens.</p></details>
+        <details><summary>What happens if I break the FD early?</summary><p>Most banks charge a penalty of 0.5% to 1% on the applicable rate. The calculator assumes the deposit runs the full tenure.</p></details>
+        <details><summary>What is a tax-saving FD?</summary><p>A 5-year tax-saving FD qualifies for deduction under Section 80C in the old tax regime, up to the overall limit. The interest is taxable.</p></details>
+        <details><summary>What is the minimum FD amount?</summary><p>It varies by bank — many start at ₹1,000 for a regular FD and ₹10,000 for a tax-saving FD. The calculator accepts any amount.</p></details>
+        <details><summary>What is a cumulative FD?</summary><p>A cumulative FD pays the interest at maturity, which is what this calculator models. A non-cumulative FD pays interest monthly or quarterly, so it does not compound.</p></details>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related calculators</h2>
+      <div class="grid grid-3">
+        <a class="card calc-card" href="/rd-calculator"><span class="calc-card-title">RD Calculator</span></a>
+        <a class="card calc-card" href="/ppf-calculator"><span class="calc-card-title">PPF Calculator</span></a>
+        <a class="card calc-card" href="/compound-interest-calculator"><span class="calc-card-title">Compound Interest Calculator</span></a>
+      </div>
+    </section>
+
+    <p class="disclaimer-note">Calculated returns and results are estimates for educational use only, are not assured, and may vary with market performance or statutory changes. Read the full <a href="/disclaimer">Disclaimer</a>.</p>
+
+    <section class="author-box" aria-label="About the creator">
+      <img class="author-box-img" src="/assets/img/author-400.jpg" alt="Portrait of Tejas Waghmare, creator of Calculatorship" width="72" height="72">
+      <div class="author-box-body">
+        <h3>About the creator</h3>
+        <p>Built by Tejas Waghmare, an independent web developer creating simple and useful online calculators for everyday tasks.</p>
+        <div class="author-box-links">
+          <a href="/about">About the creator</a>
+          <a href="mailto:tejascopywrites@gmail.com?subject=Calculatorship%20mistake%20report">Report a mistake</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @partial:footer -->
+<!-- footer.html — Shared site footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <img src="/logo-white.svg" alt="Calculatorship" width="160" height="29">
+      <p>27 free calculators for India. Every one shows its formula and its working. Estimates only, not advice.</p>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Everyday</h3>
+        <ul>
+          <li><a href="/age-calculator">Age Calculator</a></li>
+          <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+          <li><a href="/date-difference-calculator">Date Difference Calculator</a></li>
+          <li><a href="/discount-calculator">Discount Calculator</a></li>
+          <li><a href="/fuel-cost-calculator">Fuel Cost Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Health &amp; study</h3>
+        <ul>
+          <li><a href="/bmi-calculator">BMI Calculator</a></li>
+          <li><a href="/pregnancy-due-date-calculator">Pregnancy Due Date Calculator</a></li>
+          <li><a href="/cgpa-calculator">CGPA Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Loans</h3>
+        <ul>
+          <li><a href="/emi-calculator">EMI Calculator</a></li>
+          <li><a href="/home-loan-eligibility-calculator">Home Loan Eligibility Calculator</a></li>
+          <li><a href="/loan-prepayment-calculator">Loan Prepayment Calculator</a></li>
+          <li><a href="/simple-interest-calculator">Simple Interest Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Savings</h3>
+        <ul>
+          <li><a href="/compound-interest-calculator">Compound Interest Calculator</a></li>
+          <li><a href="/sip-calculator">SIP Calculator</a></li>
+          <li><a href="/step-up-sip-calculator">Step-Up SIP Calculator</a></li>
+          <li><a href="/lumpsum">Lumpsum Calculator</a></li>
+          <li><a href="/cagr-calculator">CAGR Calculator</a></li>
+          <li><a href="/fd-calculator">FD Calculator</a></li>
+          <li><a href="/rd-calculator">RD Calculator</a></li>
+          <li><a href="/ppf-calculator">PPF Calculator</a></li>
+          <li><a href="/swp-calculator">SWP Calculator</a></li>
+          <li><a href="/goal-calculator">Goal Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Tax &amp; salary</h3>
+        <ul>
+          <li><a href="/income-tax-calculator">Income Tax Calculator</a></li>
+          <li><a href="/in-hand-salary-calculator">In-Hand Salary Calculator</a></li>
+          <li><a href="/epf-calculator">EPF Calculator</a></li>
+          <li><a href="/gst-calculator">GST Calculator</a></li>
+          <li><a href="/salary-hike-calculator">Salary Hike Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/editorial-policy">Editorial Policy</a></li>
+          <li><a href="/corrections">Corrections</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/cookies">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Calculatorship. All rights reserved.</span>
+      <span>Results are estimates for educational purposes only, not investment, tax, or legal advice. Calculatorship is not a SEBI-registered investment adviser.</span>
+    </div>
+  </div>
+</footer>
+<!-- @endpartial:footer -->
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/calc-core.js" defer></script>
+  <script src="/assets/js/calc-ui.js" defer></script>
+  <script src="/assets/js/paper.js" defer></script>
+  <script src="/assets/js/pages/fd-calculator.js" defer></script>
+</body>
+</html>

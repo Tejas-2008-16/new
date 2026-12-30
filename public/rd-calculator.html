@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RD Calculator: Recurring Deposit Maturity & Interest | Calculatorship</title>
-  <meta name="description" content="Calculate the maturity value of a recurring deposit from your monthly amount, interest rate and tenure, with the quarterly-compounding formula.">
+  <title>RD Calculator: Recurring Deposit Maturity</title>
+  <meta name="description" content="Work out what a monthly recurring deposit matures at, with quarterly compounding, from the instalment, rate and tenure.">
+  <meta name="keywords" content="RD Calculator, RD Calculator India, free rd calculator, savings calculator">
   <link rel="canonical" href="https://www.calculatorship.in/rd-calculator">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <meta property="og:title" content="RD Calculator: Recurring Deposit Maturity & Interest | Calculatorship">
-  <meta property="og:description" content="Calculate the maturity value of a recurring deposit from your monthly amount, interest rate and tenure, with the quarterly-compounding formula.">
+  <meta property="og:title" content="RD Calculator: Recurring Deposit Maturity">
+  <meta property="og:description" content="Work out what a monthly recurring deposit matures at, with quarterly compounding, from the instalment, rate and tenure.">
   <meta property="og:url" content="https://www.calculatorship.in/rd-calculator">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Calculatorship">
   <meta property="og:image" content="https://www.calculatorship.in/og-image.jpg">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:description" content="Calculate the maturity value of a recurring deposit from your monthly amount, interest rate and tenure, with the quarterly-compounding formula.">
+  <meta name="twitter:description" content="Work out what a monthly recurring deposit matures at, with quarterly compounding, from the instalment, rate and tenure.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
   <!-- @partial:snippets-ads -->
@@ -35,7 +36,7 @@
 </script>
 <!-- @endpartial:snippets-ads -->
   <link rel="stylesheet" href="/assets/css/style.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"RD Calculator","url":"https://www.calculatorship.in/rd-calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"WebPage","name":"RD Calculator","url":"https://www.calculatorship.in/rd-calculator","description":"Calculate the maturity value of a recurring deposit from your monthly amount, interest rate and tenure, with the quarterly-compounding formula."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.calculatorship.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://www.calculatorship.in/calculators"},{"@type":"ListItem","position":3,"name":"RD Calculator","item":"https://www.calculatorship.in/rd-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is RD interest calculated?","acceptedAnswer":{"@type":"Answer","text":"Every monthly instalment earns interest from the date it is deposited, compounded quarterly. The formula above is the closed form of that."}},{"@type":"Question","name":"Is TDS deducted on RD interest?","acceptedAnswer":{"@type":"Answer","text":"Banks deduct TDS when the interest in a financial year crosses the threshold set by the Income Tax Department. Check the current threshold with your bank."}},{"@type":"Question","name":"What is the minimum RD tenure?","acceptedAnswer":{"@type":"Answer","text":"Six months at most banks; the maximum is usually 10 years. This calculator allows 6 months to 10 years."}},{"@type":"Question","name":"What happens if I close an RD early?","acceptedAnswer":{"@type":"Answer","text":"Most banks pay a lower rate — usually the rate for the period the RD ran, minus a small penalty."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"RD Calculator","url":"https://www.calculatorship.in/rd-calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"WebPage","name":"RD Calculator","url":"https://www.calculatorship.in/rd-calculator","description":"Work out what a monthly recurring deposit matures at, with quarterly compounding, from the instalment, rate and tenure.","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.calculatorship.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://www.calculatorship.in/calculators"},{"@type":"ListItem","position":3,"name":"RD Calculator","item":"https://www.calculatorship.in/rd-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is RD maturity calculated?","acceptedAnswer":{"@type":"Answer","text":"Each monthly instalment is compounded quarterly for the time it stays invested, using the standard closed form M = P × [(1 + i)^n − 1] ÷ [1 − (1 + i)^(−1/3)], where i = rate ÷ 400 and n = quarters."}},{"@type":"Question","name":"Is RD interest compounded quarterly?","acceptedAnswer":{"@type":"Answer","text":"Yes, most Indian banks compound RD interest quarterly, the same as an FD."}},{"@type":"Question","name":"What happens if I miss an RD instalment?","acceptedAnswer":{"@type":"Answer","text":"Most banks allow a grace period and then charge a small penalty. Repeated misses can lead to the account being closed."}},{"@type":"Question","name":"Is RD interest taxable?","acceptedAnswer":{"@type":"Answer","text":"Yes — the interest joins your income and is taxed at your slab rate. TDS applies above the threshold."}},{"@type":"Question","name":"Can I withdraw an RD early?","acceptedAnswer":{"@type":"Answer","text":"Yes, usually with a penalty on the interest rate. This calculator assumes the RD is held for the whole tenure."}},{"@type":"Question","name":"What is the minimum RD deposit?","acceptedAnswer":{"@type":"Answer","text":"Most banks accept an RD from ₹100 to ₹500 a month, in multiples of ₹10 or ₹100. The calculator accepts any monthly amount."}}]}]}</script>
 </head>
 <body>
   <!-- @partial:header -->
@@ -52,81 +53,115 @@
           <a href="/calculators">Calculators</a>
           <div class="nav-dropdown-menu" aria-label="Calculator categories">
             <div class="nav-dropdown-group">
-              <p class="nav-dropdown-title">Health</p>
-              <a href="/bmi-calculator">BMI</a>
-              <a href="/pregnancy-due-date-calculator">Due date</a>
+              <p class="nav-dropdown-title">Everyday</p>
+              <a href="/age-calculator">Age</a>
+              <a href="/percentage-calculator">Percentage</a>
+              <a href="/date-difference-calculator">Date Difference</a>
+              <a href="/discount-calculator">Discount</a>
+              <a href="/fuel-cost-calculator">Fuel Cost</a>
             </div>
             <div class="nav-dropdown-group">
-              <p class="nav-dropdown-title">Savings</p>
-              <a href="/ppf-calculator">PPF</a>
-              <a href="/rd-calculator">RD</a>
+              <p class="nav-dropdown-title">Health &amp; study</p>
+              <a href="/bmi-calculator">BMI</a>
+              <a href="/pregnancy-due-date-calculator">Pregnancy Due Date</a>
+              <a href="/cgpa-calculator">CGPA</a>
             </div>
             <div class="nav-dropdown-group">
               <p class="nav-dropdown-title">Loans</p>
-              <a href="/home-loan-eligibility-calculator">Loan eligibility</a>
-              <a href="/loan-prepayment-calculator">Prepayment</a>
+              <a href="/emi-calculator">EMI</a>
+              <a href="/home-loan-eligibility-calculator">Home Loan Eligibility</a>
+              <a href="/loan-prepayment-calculator">Loan Prepayment</a>
+              <a href="/simple-interest-calculator">Simple Interest</a>
             </div>
             <div class="nav-dropdown-group">
-              <p class="nav-dropdown-title">Salary & Study</p>
-              <a href="/cgpa-calculator">CGPA</a>
-              <a href="/salary-hike-calculator">Salary hike</a>
+              <p class="nav-dropdown-title">Savings</p>
+              <a href="/compound-interest-calculator">Compound Interest</a>
+              <a href="/sip-calculator">SIP</a>
+              <a href="/step-up-sip-calculator">Step-Up SIP</a>
+              <a href="/lumpsum">Lumpsum</a>
+              <a href="/cagr-calculator">CAGR</a>
+              <a class="nav-dropdown-more" href="/calculators#savings">All 10 savings calculators &rarr;</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Tax &amp; salary</p>
+              <a href="/income-tax-calculator">Income Tax</a>
+              <a href="/in-hand-salary-calculator">In-Hand Salary</a>
+              <a href="/epf-calculator">EPF</a>
+              <a href="/gst-calculator">GST</a>
+              <a href="/salary-hike-calculator">Salary Hike</a>
             </div>
           </div>
         </li>
-        <li><a href="/blog">Guides</a></li>
         <li><a href="/about">About</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
-      <a class="btn btn-primary" href="/calculators">Browse calculators</a>
+      <a class="btn btn-primary" href="/calculators">All 27 calculators</a>
     </nav>
   </div>
 </header>
 <!-- @endpartial:header -->
+  <!-- @partial:calc-strip -->
 <nav class="calc-strip" aria-label="Calculators">
   <div class="container calc-strip-inner">
     <a class="calc-strip-link" href="/calculators">All</a>
+    <a class="calc-strip-link" href="/age-calculator">Age</a>
+    <a class="calc-strip-link" href="/percentage-calculator">Percentage</a>
+    <a class="calc-strip-link" href="/date-difference-calculator">Date Difference</a>
+    <a class="calc-strip-link" href="/discount-calculator">Discount</a>
+    <a class="calc-strip-link" href="/fuel-cost-calculator">Fuel Cost</a>
     <a class="calc-strip-link" href="/bmi-calculator">BMI</a>
-    <a class="calc-strip-link" href="/ppf-calculator">PPF</a>
-    <a class="calc-strip-link" href="/rd-calculator">RD</a>
-    <a class="calc-strip-link" href="/home-loan-eligibility-calculator">Loan eligibility</a>
-    <a class="calc-strip-link" href="/pregnancy-due-date-calculator">Due date</a>
+    <a class="calc-strip-link" href="/pregnancy-due-date-calculator">Pregnancy Due Date</a>
     <a class="calc-strip-link" href="/cgpa-calculator">CGPA</a>
-    <a class="calc-strip-link" href="/salary-hike-calculator">Salary hike</a>
-    <a class="calc-strip-link" href="/loan-prepayment-calculator">Prepayment</a>
+    <a class="calc-strip-link" href="/emi-calculator">EMI</a>
+    <a class="calc-strip-link" href="/home-loan-eligibility-calculator">Home Loan Eligibility</a>
+    <a class="calc-strip-link" href="/loan-prepayment-calculator">Loan Prepayment</a>
+    <a class="calc-strip-link" href="/simple-interest-calculator">Simple Interest</a>
+    <a class="calc-strip-link" href="/compound-interest-calculator">Compound Interest</a>
+    <a class="calc-strip-link" href="/sip-calculator">SIP</a>
+    <a class="calc-strip-link" href="/step-up-sip-calculator">Step-Up SIP</a>
+    <a class="calc-strip-link" href="/lumpsum">Lumpsum</a>
+    <a class="calc-strip-link" href="/cagr-calculator">CAGR</a>
+    <a class="calc-strip-link" href="/fd-calculator">FD</a>
+    <a class="calc-strip-link" href="/rd-calculator">RD</a>
+    <a class="calc-strip-link" href="/ppf-calculator">PPF</a>
+    <a class="calc-strip-link" href="/swp-calculator">SWP</a>
+    <a class="calc-strip-link" href="/goal-calculator">Goal</a>
+    <a class="calc-strip-link" href="/income-tax-calculator">Income Tax</a>
+    <a class="calc-strip-link" href="/in-hand-salary-calculator">In-Hand Salary</a>
+    <a class="calc-strip-link" href="/epf-calculator">EPF</a>
+    <a class="calc-strip-link" href="/gst-calculator">GST</a>
+    <a class="calc-strip-link" href="/salary-hike-calculator">Salary Hike</a>
   </div>
 </nav>
+<!-- @endpartial:calc-strip -->
   <main id="main-content" class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a> &rsaquo; <a href="/calculators">Calculators</a> &rsaquo; <span aria-current="page">RD Calculator</span>
     </nav>
     <h1>RD Calculator</h1>
-    <p class="byline-strip">Built by <a href="/about">Tejas Waghmare</a> &middot; Last updated December 2026</p>
-    <div class="callout direct-answer">₹5,000 a month in an RD at 7% for 3 years matures at about ₹2.00 lakh — ₹1,80,000 deposited and ₹20,686 of interest.</div>
+    <p class="byline-strip">Built by <a href="/about">Tejas Waghmare</a> &middot; Last updated 30 December 2026</p>
+    <div class="callout direct-answer">₹5,000 a month for 24 months at 7% matures at about ₹1,29,099 — ₹1,20,000 deposited and ₹9,099 of interest.</div>
 
     <noscript><p class="callout">JavaScript is required to run this interactive calculator. Please enable JavaScript in your browser.</p></noscript>
 
-    <p class="calc-disclaimer" role="note"><strong>Disclaimer:</strong> Results are estimates for educational purposes only and are not guaranteed. Actual returns, taxes, and charges depend on market conditions, official rates, and institutional rules. <a href="/disclaimer">Read full disclaimer</a>.</p>
+    <p class="calc-disclaimer" role="note"><strong>Disclaimer:</strong> Results are estimates for educational purposes only. Actual returns, taxes, and charges depend on market conditions, official rates, and institutional rules. <a href="/disclaimer">Read full disclaimer</a>.</p>
 
     <section class="calc-layout" aria-label="RD Calculator">
       <form id="calc-form" class="card">
         <h2>Inputs</h2>
-        <div class="field"><label for="inp-monthly">Monthly deposit (₹)</label><input id="inp-monthly" name="monthly" type="number" inputmode="decimal" value="5000" min="500" max="100000" step="500" aria-describedby="calc-error" required><input type="range" class="range-slider" data-sync="inp-monthly" aria-label="Monthly deposit (₹) slider" value="5000" min="500" max="100000" step="500"><div class="field-limits"><span>500</span><span>100000</span></div></div>
+        <div class="field"><label for="inp-monthly">Monthly deposit (₹)</label><input id="inp-monthly" name="monthly" type="number" inputmode="decimal" value="5000" min="100" step="500" aria-describedby="calc-error" required></div>
         <div class="field"><label for="inp-rate">Interest rate (% p.a.)</label><input id="inp-rate" name="rate" type="number" inputmode="decimal" value="7" min="1" max="15" step="0.05" aria-describedby="calc-error" required><input type="range" class="range-slider" data-sync="inp-rate" aria-label="Interest rate (% p.a.) slider" value="7" min="1" max="15" step="0.05"><div class="field-limits"><span>1</span><span>15</span></div></div>
-        <div class="field"><label for="inp-years">Tenure (years)</label><input id="inp-years" name="years" type="number" inputmode="decimal" value="3" min="0.5" max="10" step="0.5" aria-describedby="calc-error" required><input type="range" class="range-slider" data-sync="inp-years" aria-label="Tenure (years) slider" value="3" min="0.5" max="10" step="0.5"><div class="field-limits"><span>0.5</span><span>10</span></div></div>
+        <div class="field"><label for="inp-months">Tenure (months)</label><input id="inp-months" name="months" type="number" inputmode="decimal" value="24" min="6" max="120" step="1" aria-describedby="calc-error" required><input type="range" class="range-slider" data-sync="inp-months" aria-label="Tenure (months) slider" value="24" min="6" max="120" step="1"><div class="field-limits"><span>6</span><span>120</span></div></div>
         <p id="calc-error" class="field-error" role="alert" hidden></p>
         <button type="button" id="calc-reset" class="btn btn-secondary">Reset</button>
       </form>
       <div class="card calc-results-card">
         <h2>Your result</h2>
-        <div id="calc-results" class="stat-grid" aria-live="polite">
-          <div class="stat-row"><span>Maturity value</span><strong>₹2,00,686</strong></div>
-          <div class="stat-row"><span>Total deposited</span><strong>₹1,80,000</strong></div>
-          <div class="stat-row"><span>Interest earned</span><strong>₹20,686</strong></div>
-        </div>
+        <div id="calc-results" class="stat-grid" aria-live="polite"><div class="stat-row"><span>Maturity value</span><strong>₹1,29,099</strong></div><div class="stat-row"><span>Total deposited</span><strong>₹1,20,000</strong></div><div class="stat-row"><span>Interest earned</span><strong>₹9,099</strong></div></div>
       </div>
     </section>
 
-    <!-- The working paper: paper.js types the calculation onto it -->
+    <!-- The working paper: paper.js writes the calculation onto it -->
     <section class="paper-wrap" aria-label="Worked calculation">
       <div class="paper" id="calc-paper">
         <div class="paper-head">
@@ -138,36 +173,58 @@
     </section>
 
     <section class="prose">
-      <h2>How This Is Calculated</h2>
-      <div class="formula-box">M = P × [(1 + i)ⁿ − 1] ÷ [1 − (1 + i)^(−1/3)]</div>
-      <p>P is the monthly deposit, i is the quarterly rate (annual rate ÷ 400) and n is the number of quarters (months ÷ 3). The (−1/3) term is there because the instalments arrive monthly while the interest is added quarterly.</p>
+      <h2>What this calculator works out</h2>
+      <p>This RD calculator works out the maturity value of a monthly recurring deposit — a fixed amount deposited every month for a chosen tenure, with interest compounded quarterly the way Indian banks do it.</p>
 
-      <h2>Worked Example</h2>
-      <p>₹5,000 a month for 36 months at 7%: i = 7 ÷ 400 = 0.0175 and n = 12 quarters. M = 5,000 × [(1.0175)¹² − 1] ÷ [1 − (1.0175)^(−1/3)] = ₹2,00,686. Deposited ₹1,80,000; interest ₹20,686.</p>
+      <h2>How to use the RD Calculator</h2>
+      <ol>
+        <li>Monthly deposit (₹) — the instalment you pay every month.</li>
+        <li>Interest rate (% p.a.) — the rate your bank offers on the RD.</li>
+        <li>Tenure (months) — the length of the deposit in months.</li>
+      </ol>
 
-      <h2>Assumptions &amp; Limitations</h2>
+      <h2>How the calculation works</h2>
+      <div class="formula-box">M = P × [(1 + i)^n − 1] ÷ [1 − (1 + i)^(−1/3)], where i is the annual rate ÷ 400 and n is the number of quarters.</div>
+      <p>Each monthly instalment is compounded for the number of quarters it stays in the deposit, which is what the closed form above adds up.</p>
+
+      <h2>Worked example</h2>
+      <p>₹5,000 a month for 24 months at 7%: total deposited ₹1,20,000; maturity ₹1,29,099; interest ₹9,099.</p>
+
+      <h2>Reading your result</h2>
+      <p>Total deposited is what you paid in. Interest is the growth on top. Maturity is the sum. A longer tenure puts more instalments in, and each one gets less time to compound.</p>
+
+      <h2>Assumptions &amp; limitations</h2>
       <ul>
-        <li>The rate stays fixed for the full tenure.</li>
-        <li>Interest is compounded quarterly, as banks do for an RD.</li>
-        <li>TDS on the interest is not deducted here.</li>
-        <li>Banks may round the result slightly differently.</li>
+        <li>Interest is compounded every quarter, the way Indian banks do for an RD.</li>
+        <li>Assumes every instalment is paid on time.</li>
+        <li>Tax and TDS on the interest are left out.</li>
       </ul>
 
-      <h2>Frequently Asked Questions</h2>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Treating the RD like a lump sum — the first instalment earns the most interest, the last one the least.</li>
+        <li>Forgetting TDS on interest above ₹40,000 a year (₹50,000 for senior citizens).</li>
+        <li>Missing an instalment: banks charge a small penalty.</li>
+        <li>Comparing the RD rate with an FD rate without noting both are taxed the same way.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
       <div class="faq-list">
-        <details><summary>How is RD interest calculated?</summary><p>Every monthly instalment earns interest from the date it is deposited, compounded quarterly. The formula above is the closed form of that.</p></details>
-        <details><summary>Is TDS deducted on RD interest?</summary><p>Banks deduct TDS when the interest in a financial year crosses the threshold set by the Income Tax Department. Check the current threshold with your bank.</p></details>
-        <details><summary>What is the minimum RD tenure?</summary><p>Six months at most banks; the maximum is usually 10 years. This calculator allows 6 months to 10 years.</p></details>
-        <details><summary>What happens if I close an RD early?</summary><p>Most banks pay a lower rate — usually the rate for the period the RD ran, minus a small penalty.</p></details>
+        <details><summary>How is RD maturity calculated?</summary><p>Each monthly instalment is compounded quarterly for the time it stays invested, using the standard closed form M = P × [(1 + i)^n − 1] ÷ [1 − (1 + i)^(−1/3)], where i = rate ÷ 400 and n = quarters.</p></details>
+        <details><summary>Is RD interest compounded quarterly?</summary><p>Yes, most Indian banks compound RD interest quarterly, the same as an FD.</p></details>
+        <details><summary>What happens if I miss an RD instalment?</summary><p>Most banks allow a grace period and then charge a small penalty. Repeated misses can lead to the account being closed.</p></details>
+        <details><summary>Is RD interest taxable?</summary><p>Yes — the interest joins your income and is taxed at your slab rate. TDS applies above the threshold.</p></details>
+        <details><summary>Can I withdraw an RD early?</summary><p>Yes, usually with a penalty on the interest rate. This calculator assumes the RD is held for the whole tenure.</p></details>
+        <details><summary>What is the minimum RD deposit?</summary><p>Most banks accept an RD from ₹100 to ₹500 a month, in multiples of ₹10 or ₹100. The calculator accepts any monthly amount.</p></details>
       </div>
     </section>
 
     <section class="section">
-      <h2>Related Calculators</h2>
+      <h2>Related calculators</h2>
       <div class="grid grid-3">
+        <a class="card calc-card" href="/fd-calculator"><span class="calc-card-title">FD Calculator</span></a>
         <a class="card calc-card" href="/ppf-calculator"><span class="calc-card-title">PPF Calculator</span></a>
-        <a class="card calc-card" href="/loan-prepayment-calculator"><span class="calc-card-title">Loan Prepayment Calculator</span></a>
-        <a class="card calc-card" href="/salary-hike-calculator"><span class="calc-card-title">Salary Hike Calculator</span></a>
+        <a class="card calc-card" href="/sip-calculator"><span class="calc-card-title">SIP Calculator</span></a>
       </div>
     </section>
 
@@ -191,45 +248,69 @@
   <div class="container">
     <div class="footer-top">
       <img src="/logo-white.svg" alt="Calculatorship" width="160" height="29">
-      <p>Eight free calculators for India. Every one shows its formula and its working. Estimates only, not advice.</p>
+      <p>27 free calculators for India. Every one shows its formula and its working. Estimates only, not advice.</p>
     </div>
     <div class="footer-grid">
       <div class="footer-col">
-        <h3>Health</h3>
+        <h3>Everyday</h3>
         <ul>
-          <li><a href="/bmi-calculator">BMI Calculator</a></li>
-          <li><a href="/pregnancy-due-date-calculator">Pregnancy Due Date Calculator</a></li>
+          <li><a href="/age-calculator">Age Calculator</a></li>
+          <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+          <li><a href="/date-difference-calculator">Date Difference Calculator</a></li>
+          <li><a href="/discount-calculator">Discount Calculator</a></li>
+          <li><a href="/fuel-cost-calculator">Fuel Cost Calculator</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Savings</h3>
+        <h3>Health &amp; study</h3>
         <ul>
-          <li><a href="/ppf-calculator">PPF Calculator</a></li>
-          <li><a href="/rd-calculator">RD Calculator</a></li>
+          <li><a href="/bmi-calculator">BMI Calculator</a></li>
+          <li><a href="/pregnancy-due-date-calculator">Pregnancy Due Date Calculator</a></li>
+          <li><a href="/cgpa-calculator">CGPA Calculator</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h3>Loans</h3>
         <ul>
+          <li><a href="/emi-calculator">EMI Calculator</a></li>
           <li><a href="/home-loan-eligibility-calculator">Home Loan Eligibility Calculator</a></li>
           <li><a href="/loan-prepayment-calculator">Loan Prepayment Calculator</a></li>
+          <li><a href="/simple-interest-calculator">Simple Interest Calculator</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Salary & Study</h3>
+        <h3>Savings</h3>
         <ul>
-          <li><a href="/cgpa-calculator">CGPA Calculator</a></li>
+          <li><a href="/compound-interest-calculator">Compound Interest Calculator</a></li>
+          <li><a href="/sip-calculator">SIP Calculator</a></li>
+          <li><a href="/step-up-sip-calculator">Step-Up SIP Calculator</a></li>
+          <li><a href="/lumpsum">Lumpsum Calculator</a></li>
+          <li><a href="/cagr-calculator">CAGR Calculator</a></li>
+          <li><a href="/fd-calculator">FD Calculator</a></li>
+          <li><a href="/rd-calculator">RD Calculator</a></li>
+          <li><a href="/ppf-calculator">PPF Calculator</a></li>
+          <li><a href="/swp-calculator">SWP Calculator</a></li>
+          <li><a href="/goal-calculator">Goal Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Tax &amp; salary</h3>
+        <ul>
+          <li><a href="/income-tax-calculator">Income Tax Calculator</a></li>
+          <li><a href="/in-hand-salary-calculator">In-Hand Salary Calculator</a></li>
+          <li><a href="/epf-calculator">EPF Calculator</a></li>
+          <li><a href="/gst-calculator">GST Calculator</a></li>
           <li><a href="/salary-hike-calculator">Salary Hike Calculator</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h3>Company</h3>
         <ul>
-          <li><a href="/blog">Guides</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/contact">Contact</a></li>
           <li><a href="/editorial-policy">Editorial Policy</a></li>
           <li><a href="/corrections">Corrections</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -251,7 +332,6 @@
 <!-- @endpartial:footer -->
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/calc-core.js" defer></script>
-  <script src="/assets/js/disclaimers.js" defer></script>
   <script src="/assets/js/calc-ui.js" defer></script>
   <script src="/assets/js/paper.js" defer></script>
   <script src="/assets/js/pages/rd-calculator.js" defer></script>
