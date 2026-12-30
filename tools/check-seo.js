@@ -6,7 +6,7 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const errors = [];
 const titles = new Set();
 const descs = new Set();
-const htmlFiles = fs.readdirSync(PUBLIC_DIR).filter(f => f.endsWith('.html'));
+const htmlFiles = fs.readdirSync(PUBLIC_DIR).filter((f) => f.endsWith('.html') && f !== 'google26cdd0addde17fce.html');
 
 for (const file of htmlFiles) {
   const c = fs.readFileSync(path.join(PUBLIC_DIR, file), 'utf8');

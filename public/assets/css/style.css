@@ -2830,6 +2830,13 @@ article.content-section .callout {
   color: var(--accent-dark);
 }
 
+/* which calculator the homepage sheet is showing */
+.paper-which {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
 .paper-replay {
   padding: 4px 12px;
   border: 1px solid var(--border-strong);
@@ -3042,6 +3049,12 @@ article.content-section .callout {
   margin: 0;
   color: var(--ink-soft);
   font-size: var(--text-sm);
+}
+
+.home-learn-links {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--muted);
 }
 
 /* 28.4 — the blog strip ----------------------------------------------------- */

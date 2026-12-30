@@ -20,7 +20,7 @@ if (!adsTxt.includes('pub-7598871729388798')) {
   errors.push('public/ads.txt missing pub-7598871729388798');
 }
 
-const htmlFiles = fs.readdirSync('public').filter(f => f.endsWith('.html')).sort();
+const htmlFiles = fs.readdirSync('public').filter((f) => f.endsWith('.html') && f !== 'google26cdd0addde17fce.html').sort();
 for (const f of htmlFiles) {
   const raw = fs.readFileSync(path.join('public', f), 'utf8');
   const is404 = f === '404.html';

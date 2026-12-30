@@ -33,7 +33,7 @@ if (!fs.existsSync(EXPECTED_CSS)) {
   if (/url\(\s*['"]?https?:/i.test(cssContent)) errors.push('style.css contains external url(http...)');
 }
 
-const htmlFiles = fs.readdirSync(PUBLIC_DIR).filter(f => f.endsWith('.html'));
+const htmlFiles = fs.readdirSync(PUBLIC_DIR).filter((f) => f.endsWith('.html') && f !== 'google26cdd0addde17fce.html');
 for (const file of htmlFiles) {
   const content = fs.readFileSync(path.join(PUBLIC_DIR, file), 'utf8');
   const links = [...content.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]*>/gi)];

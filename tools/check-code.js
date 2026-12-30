@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 const errors = [];
-const htmlFiles = fs.readdirSync('public').filter(f => f.endsWith('.html')).sort();
+const htmlFiles = fs.readdirSync('public').filter((f) => f.endsWith('.html') && f !== 'google26cdd0addde17fce.html').sort();
 
 for (const f of htmlFiles) {
   const p = path.join('public', f);

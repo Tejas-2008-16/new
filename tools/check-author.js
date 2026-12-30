@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
 
 const CALC_PAGES = fs.readdirSync(PUB)
-  .filter((f) => f.endsWith('.html'))
+  .filter((f) => f.endsWith('.html') && f !== 'google26cdd0addde17fce.html')
   .filter((f) => f.includes('-calculator') || f === 'lumpsum.html');
 
 const errors = [];
@@ -44,7 +44,7 @@ for (const f of CALC_PAGES) {
 }
 
 // 5. Forbidden company/plural phrases in <main> of all public HTML
-const allHtml = fs.readdirSync(PUB).filter(f => f.endsWith('.html'));
+const allHtml = fs.readdirSync(PUB).filter((f) => f.endsWith('.html') && f !== 'google26cdd0addde17fce.html');
 const badRe = /\b(our team|our company|editorial team|our experts)\b/i;
 for (const f of allHtml) {
   const html = fs.readFileSync(path.join(PUB, f), 'utf8');

@@ -29,7 +29,7 @@ function getShingles(text, k = 5) {
   return set;
 }
 
-const files = fs.readdirSync('public').filter(f => f.endsWith('.html') && f !== '404.html').sort();
+const files = fs.readdirSync('public').filter((f) => f.endsWith('.html') && f !== '404.html' && f !== 'google26cdd0addde17fce.html').sort();
 const shingles = {};
 for (const f of files) {
   const raw = fs.readFileSync(path.join('public', f), 'utf8');
