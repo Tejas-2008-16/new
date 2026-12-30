@@ -13,7 +13,7 @@ const BANNED = [
   'guaranteed', 'No. 1', 'most accurate'
 ];
 
-const files = fs.readdirSync('public').filter(f => f.endsWith('.html')).sort();
+const files = fs.readdirSync('public').filter((f) => f.endsWith('.html') && f !== 'google26cdd0addde17fce.html').sort();
 const errors = [];
 
 for (const f of files) {

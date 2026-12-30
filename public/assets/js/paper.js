@@ -38,8 +38,9 @@
     return { li: li, text: text };
   }
 
-  /* Play a fresh animation for the given lines. */
-  function play(lines) {
+  /* Play a fresh animation for the given lines. The optional done() runs
+     once the last line has finished typing. */
+  function play(lines, done) {
     if (!listEl) return;
     runId++;
     var id = runId;
@@ -64,6 +65,7 @@
       if (id !== runId) return;                 // a newer run took over
       if (i >= lastLines.length) {
         if (replayBtn) replayBtn.hidden = false;
+        if (typeof done === 'function') done();
         return;
       }
       var line = lastLines[i];

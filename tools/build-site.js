@@ -566,38 +566,73 @@ ${cards}
       <figure class="home-hero-paper">
         <div class="paper" aria-hidden="true">
           <div class="paper-head">
-            <span class="paper-kicker">The working</span>
+            <span class="paper-kicker">Calculatorship</span>
+            <span class="paper-which" id="hero-paper-name">Free calculators for India</span>
           </div>
-          <ol class="paper-lines">
-            <li class="paper-line is-shown is-done"><span class="paper-step">1</span><span class="paper-text">Loan ₹30,00,000 at 8.5% a year for 20 years</span></li>
-            <li class="paper-line is-shown is-done"><span class="paper-step">2</span><span class="paper-text">Monthly rate r = 8.5 ÷ 12 ÷ 100 = 0.007083</span></li>
-            <li class="paper-line is-shown is-done"><span class="paper-step">3</span><span class="paper-text">n = 20 × 12 = 240 months</span></li>
-            <li class="paper-line is-shown is-done"><span class="paper-step">4</span><span class="paper-text">EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1)</span></li>
-            <li class="paper-line is-shown is-done"><span class="paper-step">5</span><span class="paper-text">EMI = ₹26,035</span></li>
+          <ol class="paper-lines" id="paper-lines">
+            <li class="paper-line is-shown is-done"><span class="paper-step">1</span><span class="paper-text">Calculatorship</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">2</span><span class="paper-text">27 free calculators for India</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">3</span><span class="paper-text">EMI · SIP · FD · PPF · tax · age · BMI</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">4</span><span class="paper-text">Every answer written out, step by step</span></li>
+            <li class="paper-line is-shown is-done"><span class="paper-step">5</span><span class="paper-text">Built by Tejas Waghmare</span></li>
           </ol>
         </div>
-        <figcaption>What the EMI calculator writes under your result.</figcaption>
+        <figcaption id="hero-paper-caption">Free calculators for India — every answer shown step by step. <a href="/calculators">Browse the 27 calculators &rarr;</a></figcaption>
       </figure>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <h2>How it works</h2>
+      <div class="home-points">
+        <div class="home-point">
+          <h3>1. Pick a calculator</h3>
+          <p>${CALCS.length} calculators, each on its own page — EMI, SIP, FD, income tax, age, percentage, BMI and the rest.</p>
+        </div>
+        <div class="home-point">
+          <h3>2. Put your numbers in</h3>
+          <p>Type a figure or move a slider. The result and the working update as you go.</p>
+        </div>
+        <div class="home-point">
+          <h3>3. Read the working</h3>
+          <p>The page writes the formula, your numbers in it and the answer on the sheet of paper — then explains the sum below it.</p>
+        </div>
+      </div>
     </section>
 
 ${sections}
 
-    <section class="section">
-      <h2>What is on every calculator page</h2>
+    <section class="section" id="learn">
+      <h2>Every calculator is a short lesson</h2>
+      <p class="lead">Each page is written to teach the sum, not just hand over a number. Under the calculator you will find the formula it uses, a worked example, the assumptions behind it, the mistakes people make and the questions readers ask.</p>
       <div class="home-points">
         <div class="home-point">
           <h3>The formula, then your numbers</h3>
           <p>The page prints the formula it uses, then the same formula with your numbers put in, line by line on the working paper. The last line is the answer.</p>
         </div>
         <div class="home-point">
+          <h3>A worked example, then more</h3>
+          <p>Every calculator walks through one example in full and lists two or three more, so you can check the method before trusting a number.</p>
+        </div>
+        <div class="home-point">
           <h3>Assumptions, written down</h3>
           <p>Every calculator lists what it assumes and what it leaves out, so you can tell whether the answer fits your case.</p>
+        </div>
+      </div>
+      <div class="home-points">
+        <div class="home-point">
+          <h3>Common mistakes</h3>
+          <p>The errors that change the answer — a monthly rate entered as a yearly one, a stacked discount added instead of multiplied.</p>
+        </div>
+        <div class="home-point">
+          <h3>Questions readers ask</h3>
+          <p>Five or six answers under every calculator, on the questions people actually search for.</p>
         </div>
         <div class="home-point">
           <h3>Rates from the source</h3>
           <p>Where a number comes from the government — a PPF rate, a tax rule — the page says where it came from and when it was last checked.</p>
         </div>
       </div>
+      <p class="home-learn-links"><a href="/calculators">Browse all ${CALCS.length} calculators</a> &middot; <a href="/about">About the creator</a> &middot; <a href="/editorial-policy">Editorial policy</a></p>
     </section>
 
     <section class="author-box" aria-label="About the creator">
@@ -615,6 +650,8 @@ ${sections}
   <!-- @partial:footer -->
   <!-- @endpartial:footer -->
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/paper.js" defer></script>
+  <script src="/assets/js/pages/home.js" defer></script>
 </body>
 </html>
 `;
@@ -654,7 +691,8 @@ ${items.map((c) => `        <li><a href="/${c.slug}">${esc(c.name)}</a></li>`).j
       </ul>
     </section>`;
 
-  const total = CALCS.length + 6;
+  /* count the links actually listed, so the number can never drift */
+  const total = ((cards + '\n' + company).match(/<li>/g) || []).length;
 
   return `<!DOCTYPE html>
 <html lang="en-IN">
@@ -740,7 +778,7 @@ for (const c of CALCS) {
 
 /* remove page scripts for calculators that are no longer in the list */
 for (const f of fs.readdirSync(path.join(PUBLIC, 'assets/js/pages'))) {
-  if (f === 'sitemap.js') continue;
+  if (f === 'sitemap.js' || f === 'home.js') continue;   /* page scripts that are not calculators */
   const slug = f.replace(/\.js$/, '');
   if (!bySlug.has(slug)) { fs.unlinkSync(path.join(PUBLIC, 'assets/js/pages', f)); out.push('removed script ' + f); }
 }
@@ -749,7 +787,9 @@ for (const f of fs.readdirSync(PUBLIC)) {
   if (!f.endsWith('.html')) continue;
   const slug = f.replace(/\.html$/, '');
   if (bySlug.has(slug)) continue;
-  if (['index', 'calculators', 'about', 'contact', 'privacy', 'terms', 'disclaimer', 'cookies', 'editorial-policy', 'corrections', 'sitemap', '404', 'blog'].includes(slug)) continue;
+  /* static pages that are not calculators — and the Google Search Console
+     verification file, which is an .html file and must never be deleted */
+  if (['index', 'calculators', 'about', 'contact', 'privacy', 'terms', 'disclaimer', 'cookies', 'editorial-policy', 'corrections', 'sitemap', '404', 'blog', 'google26cdd0addde17fce'].includes(slug)) continue;
   fs.unlinkSync(path.join(PUBLIC, f)); out.push('removed page ' + f);
 }
 /* no articles yet: the guides page and its links are gone */

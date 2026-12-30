@@ -114,3 +114,28 @@ test('the page scripts exist and define the working paper lines', () => {
     assert.match(js, /compute:/);
   }
 });
+
+test('the Google Search Console verification file is still there', () => {
+  const f = path.join(PUBLIC, 'google26cdd0addde17fce.html');
+  assert.ok(fs.existsSync(f), 'google26cdd0addde17fce.html is missing');
+  assert.match(fs.readFileSync(f, 'utf8'), /google-site-verification: google26cdd0addde17fce\.html/);
+});
+
+test('the homepage carries the animated working sheet and the lesson section', () => {
+  const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
+  assert.match(html, /id="paper-lines"/, 'the hero sheet needs the paper-lines id');
+  assert.match(html, /id="hero-paper-name"/, 'the sheet needs its calculator label');
+  assert.match(html, /id="hero-paper-caption"/, 'the sheet needs its caption');
+  assert.match(html, /assets\/js\/paper\.js/, 'paper.js must load on the homepage');
+  assert.match(html, /assets\/js\/pages\/home\.js/, 'home.js must load on the homepage');
+  assert.match(html, /id="how-it-works"/, 'the how-it-works section is missing');
+  assert.match(html, /id="learn"/, 'the lesson section is missing');
+  assert.ok(fs.existsSync(path.join(PUBLIC, 'assets/js/pages/home.js')), 'home.js must exist');
+});
+
+test('the sitemap page count matches the links it lists', () => {
+  const html = fs.readFileSync(path.join(PUBLIC, 'sitemap.html'), 'utf8');
+  const grid = html.match(/<div class="sitemap-grid">[\s\S]*?<\/div>/)[0];
+  const links = (grid.match(/<li>/g) || []).length;
+  assert.match(html, new RegExp('>' + links + ' pages<'), 'the count should be ' + links);
+});
