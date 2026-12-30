@@ -14,9 +14,10 @@ if (!/Sitemap:\s*https:\/\/www\.calculatorship\.in\/sitemap\.xml/i.test(robots))
 const sitemap = fs.readFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), 'utf8');
 if (sitemap.includes('/404')) errors.push('sitemap.xml must not include /404');
 
-const adsPublic = fs.readFileSync(path.join(PUBLIC_DIR, 'ads.txt'));
-const adsOld = fs.readFileSync(path.join(ROOT, '_workspace', 'old-site', 'ads.txt'));
-if (!adsPublic.equals(adsOld)) errors.push('public/ads.txt differs from _workspace/old-site/ads.txt');
+const adsPublic = fs.readFileSync(path.join(PUBLIC_DIR, 'ads.txt'), 'utf8');
+if (!adsPublic.includes('google.com, pub-7598871729388798, DIRECT, f08c47fec0942fa0')) {
+  errors.push('public/ads.txt does not carry the AdSense publisher line');
+}
 
 if (!fs.existsSync(path.join(PUBLIC_DIR, 'c41c09e2f8a44b199d7a3c5e81f2d6b4.txt'))) {
   errors.push('Missing IndexNow key file c41c09e2f8a44b199d7a3c5e81f2d6b4.txt');

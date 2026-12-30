@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GST Calculator: Add or Remove GST with CGST/SGST Split</title>
+  <meta name="description" content="Add GST to a price or take it out of an inclusive price, with the CGST and SGST split, at any GST rate.">
+  <meta name="keywords" content="GST Calculator, GST Calculator India, free gst calculator, tax &amp; salary calculator">
+  <link rel="canonical" href="https://www.calculatorship.in/gst-calculator">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta property="og:title" content="GST Calculator: Add or Remove GST with CGST/SGST Split">
+  <meta property="og:description" content="Add GST to a price or take it out of an inclusive price, with the CGST and SGST split, at any GST rate.">
+  <meta property="og:url" content="https://www.calculatorship.in/gst-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Calculatorship">
+  <meta property="og:image" content="https://www.calculatorship.in/og-image.jpg">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:description" content="Add GST to a price or take it out of an inclusive price, with the CGST and SGST split, at any GST rate.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- @partial:snippets-ads -->
+<!-- Google AdSense: lets Google show ads on this site and verifies site ownership for AdSense -->
+<meta name="google-adsense-account" content="ca-pub-7598871729388798">
+<!-- Google Search Console: proves site ownership -->
+<meta name="google-site-verification" content="wI-yq01MPBD-S1JZtupXa2CAdSvWceD5Kv0FvPJFDM8">
+<!-- Google AdSense loader -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7598871729388798" crossorigin="anonymous"></script>
+<!-- Google Analytics 4: anonymous visit statistics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0C93Q0VBQP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0C93Q0VBQP');
+</script>
+<!-- @endpartial:snippets-ads -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"GST Calculator","url":"https://www.calculatorship.in/gst-calculator","applicationCategory":"FinanceApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"WebPage","name":"GST Calculator","url":"https://www.calculatorship.in/gst-calculator","description":"Add GST to a price or take it out of an inclusive price, with the CGST and SGST split, at any GST rate.","dateModified":"2026-12-30"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.calculatorship.in/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://www.calculatorship.in/calculators"},{"@type":"ListItem","position":3,"name":"GST Calculator","item":"https://www.calculatorship.in/gst-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add GST to a price?","acceptedAnswer":{"@type":"Answer","text":"Multiply the price by the rate and divide by 100, then add it. ₹10,000 at 18% gives ₹1,800 GST and ₹11,800 total."}},{"@type":"Question","name":"How do I remove GST from an inclusive price?","acceptedAnswer":{"@type":"Answer","text":"Divide the inclusive price by (1 + rate ÷ 100). ₹11,800 ÷ 1.18 = ₹10,000, and the GST is the difference, ₹1,800."}},{"@type":"Question","name":"What are the current GST slabs?","acceptedAnswer":{"@type":"Answer","text":"After the September 2025 reform the general rates are 5% and 18%, with a 40% rate on a few de-merit goods and special rates of 0.25% and 3% for gold and similar items."}},{"@type":"Question","name":"What is the difference between CGST, SGST and IGST?","acceptedAnswer":{"@type":"Answer","text":"On an intra-state sale the GST splits into CGST and SGST, each half. On an inter-state sale the whole amount is IGST."}},{"@type":"Question","name":"Does this include cess?","acceptedAnswer":{"@type":"Answer","text":"No. Compensation cess on some goods is separate and is not included."}}]}]}</script>
+</head>
+<body>
+  <!-- @partial:header -->
+<!-- header.html — Shared site header -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/" aria-label="Calculatorship Home">
+      <img src="/logo.svg" alt="Calculatorship" width="160" height="29">
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-wrap">Menu</button>
+    <nav class="nav-wrap" id="nav-wrap" aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li class="nav-dropdown">
+          <a href="/calculators">Calculators</a>
+          <div class="nav-dropdown-menu" aria-label="Calculator categories">
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Everyday</p>
+              <a href="/age-calculator">Age</a>
+              <a href="/percentage-calculator">Percentage</a>
+              <a href="/date-difference-calculator">Date Difference</a>
+              <a href="/discount-calculator">Discount</a>
+              <a href="/fuel-cost-calculator">Fuel Cost</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Health &amp; study</p>
+              <a href="/bmi-calculator">BMI</a>
+              <a href="/pregnancy-due-date-calculator">Pregnancy Due Date</a>
+              <a href="/cgpa-calculator">CGPA</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Loans</p>
+              <a href="/emi-calculator">EMI</a>
+              <a href="/home-loan-eligibility-calculator">Home Loan Eligibility</a>
+              <a href="/loan-prepayment-calculator">Loan Prepayment</a>
+              <a href="/simple-interest-calculator">Simple Interest</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Savings</p>
+              <a href="/compound-interest-calculator">Compound Interest</a>
+              <a href="/sip-calculator">SIP</a>
+              <a href="/step-up-sip-calculator">Step-Up SIP</a>
+              <a href="/lumpsum">Lumpsum</a>
+              <a href="/cagr-calculator">CAGR</a>
+              <a class="nav-dropdown-more" href="/calculators#savings">All 10 savings calculators &rarr;</a>
+            </div>
+            <div class="nav-dropdown-group">
+              <p class="nav-dropdown-title">Tax &amp; salary</p>
+              <a href="/income-tax-calculator">Income Tax</a>
+              <a href="/in-hand-salary-calculator">In-Hand Salary</a>
+              <a href="/epf-calculator">EPF</a>
+              <a href="/gst-calculator">GST</a>
+              <a href="/salary-hike-calculator">Salary Hike</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="/calculators">All 27 calculators</a>
+    </nav>
+  </div>
+</header>
+<!-- @endpartial:header -->
+  <!-- @partial:calc-strip -->
+<nav class="calc-strip" aria-label="Calculators">
+  <div class="container calc-strip-inner">
+    <a class="calc-strip-link" href="/calculators">All</a>
+    <a class="calc-strip-link" href="/age-calculator">Age</a>
+    <a class="calc-strip-link" href="/percentage-calculator">Percentage</a>
+    <a class="calc-strip-link" href="/date-difference-calculator">Date Difference</a>
+    <a class="calc-strip-link" href="/discount-calculator">Discount</a>
+    <a class="calc-strip-link" href="/fuel-cost-calculator">Fuel Cost</a>
+    <a class="calc-strip-link" href="/bmi-calculator">BMI</a>
+    <a class="calc-strip-link" href="/pregnancy-due-date-calculator">Pregnancy Due Date</a>
+    <a class="calc-strip-link" href="/cgpa-calculator">CGPA</a>
+    <a class="calc-strip-link" href="/emi-calculator">EMI</a>
+    <a class="calc-strip-link" href="/home-loan-eligibility-calculator">Home Loan Eligibility</a>
+    <a class="calc-strip-link" href="/loan-prepayment-calculator">Loan Prepayment</a>
+    <a class="calc-strip-link" href="/simple-interest-calculator">Simple Interest</a>
+    <a class="calc-strip-link" href="/compound-interest-calculator">Compound Interest</a>
+    <a class="calc-strip-link" href="/sip-calculator">SIP</a>
+    <a class="calc-strip-link" href="/step-up-sip-calculator">Step-Up SIP</a>
+    <a class="calc-strip-link" href="/lumpsum">Lumpsum</a>
+    <a class="calc-strip-link" href="/cagr-calculator">CAGR</a>
+    <a class="calc-strip-link" href="/fd-calculator">FD</a>
+    <a class="calc-strip-link" href="/rd-calculator">RD</a>
+    <a class="calc-strip-link" href="/ppf-calculator">PPF</a>
+    <a class="calc-strip-link" href="/swp-calculator">SWP</a>
+    <a class="calc-strip-link" href="/goal-calculator">Goal</a>
+    <a class="calc-strip-link" href="/income-tax-calculator">Income Tax</a>
+    <a class="calc-strip-link" href="/in-hand-salary-calculator">In-Hand Salary</a>
+    <a class="calc-strip-link" href="/epf-calculator">EPF</a>
+    <a class="calc-strip-link" href="/gst-calculator">GST</a>
+    <a class="calc-strip-link" href="/salary-hike-calculator">Salary Hike</a>
+  </div>
+</nav>
+<!-- @endpartial:calc-strip -->
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &rsaquo; <a href="/calculators">Calculators</a> &rsaquo; <span aria-current="page">GST Calculator</span>
+    </nav>
+    <h1>GST Calculator</h1>
+    <p class="byline-strip">Built by <a href="/about">Tejas Waghmare</a> &middot; Last updated 30 December 2026</p>
+    <div class="callout direct-answer">₹10,000 before 18% GST comes to ₹11,800 — ₹1,800 of GST, split ₹900 CGST and ₹900 SGST.</div>
+
+    <noscript><p class="callout">JavaScript is required to run this interactive calculator. Please enable JavaScript in your browser.</p></noscript>
+
+    <p class="calc-disclaimer" role="note"><strong>Disclaimer:</strong> Results are estimates for educational purposes only. Actual returns, taxes, and charges depend on market conditions, official rates, and institutional rules. <a href="/disclaimer">Read full disclaimer</a>.</p>
+
+    <section class="calc-layout" aria-label="GST Calculator">
+      <form id="calc-form" class="card">
+        <h2>Inputs</h2>
+        <div class="field"><label for="inp-amount">Amount (₹)</label><input id="inp-amount" name="amount" type="number" inputmode="decimal" value="10000" min="1" step="100" aria-describedby="calc-error" required></div>
+        <div class="field"><label for="inp-rate">GST rate (%)</label><select id="inp-rate" name="rate"><option value="0.25">0.25%</option><option value="3">3%</option><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option><option value="40">40%</option></select></div>
+        <div class="field"><label for="inp-mode">Mode</label><select id="inp-mode" name="mode"><option value="exclusive" selected>Add GST (price before tax)</option><option value="inclusive">Remove GST (price includes tax)</option></select></div>
+        <p id="calc-error" class="field-error" role="alert" hidden></p>
+        <button type="button" id="calc-reset" class="btn btn-secondary">Reset</button>
+      </form>
+      <div class="card calc-results-card">
+        <h2>Your result</h2>
+        <div id="calc-results" class="stat-grid" aria-live="polite"><div class="stat-row"><span>Total amount</span><strong>₹11,800</strong></div><div class="stat-row"><span>GST</span><strong>₹1,800</strong></div><div class="stat-row"><span>CGST</span><strong>₹900</strong></div><div class="stat-row"><span>SGST</span><strong>₹900</strong></div><div class="stat-row"><span>Taxable value</span><strong>₹10,000</strong></div></div>
+      </div>
+    </section>
+
+    <!-- The working paper: paper.js writes the calculation onto it -->
+    <section class="paper-wrap" aria-label="Worked calculation">
+      <div class="paper" id="calc-paper">
+        <div class="paper-head">
+          <span class="paper-kicker">The working</span>
+          <button type="button" class="paper-replay" id="paper-replay" hidden>Replay</button>
+        </div>
+        <ol class="paper-lines" id="paper-lines"></ol>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>What this calculator works out</h2>
+      <p>This GST calculator adds GST to a price or takes it out of an inclusive price, and shows the CGST and SGST split for an intra-state sale.</p>
+
+      <h2>How to use the GST Calculator</h2>
+      <ol>
+        <li>Amount (₹) — the price before GST, or the price including GST.</li>
+        <li>GST rate (%) — pick the slab that applies: 0.25, 3, 5, 12, 18, 28 or 40.</li>
+        <li>Mode — add GST to the amount, or remove GST from an inclusive price.</li>
+      </ol>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">Exclusive: GST = amount × rate ÷ 100; total = amount + GST. Inclusive: base = amount ÷ (1 + rate ÷ 100); GST = amount − base.</div>
+      <p>CGST and SGST are each half of the GST on an intra-state sale. For an inter-state sale the whole amount is IGST.</p>
+
+      <h2>Worked example</h2>
+      <p>₹10,000 at 18% exclusive: GST ₹1,800; CGST ₹900 and SGST ₹900; total ₹11,800. The same ₹11,800 inclusive gives a base of ₹10,000.</p>
+
+      <h2>Reading your result</h2>
+      <p>Taxable value is the price without GST. GST amount is the tax. CGST and SGST are its two halves. Total is what the invoice shows.</p>
+
+      <h2>Assumptions &amp; limitations</h2>
+      <ul>
+        <li>Assumes an intra-state sale, so the GST splits equally into CGST and SGST.</li>
+        <li>Assumes one rate applies to the whole amount.</li>
+        <li>Does not include cess on specific goods.</li>
+      </ul>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Removing GST by subtracting 18% from the inclusive price — the correct sum divides by 1.18.</li>
+        <li>Using a legacy slab. The current general slabs are 5% and 18%, with 40% on a few de-merit goods.</li>
+        <li>Forgetting IGST for an inter-state sale: there the whole amount is IGST, not CGST plus SGST.</li>
+        <li>Charging GST on the pre-discount price when a discount is shown on the invoice.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details><summary>How do I add GST to a price?</summary><p>Multiply the price by the rate and divide by 100, then add it. ₹10,000 at 18% gives ₹1,800 GST and ₹11,800 total.</p></details>
+        <details><summary>How do I remove GST from an inclusive price?</summary><p>Divide the inclusive price by (1 + rate ÷ 100). ₹11,800 ÷ 1.18 = ₹10,000, and the GST is the difference, ₹1,800.</p></details>
+        <details><summary>What are the current GST slabs?</summary><p>After the September 2025 reform the general rates are 5% and 18%, with a 40% rate on a few de-merit goods and special rates of 0.25% and 3% for gold and similar items.</p></details>
+        <details><summary>What is the difference between CGST, SGST and IGST?</summary><p>On an intra-state sale the GST splits into CGST and SGST, each half. On an inter-state sale the whole amount is IGST.</p></details>
+        <details><summary>Does this include cess?</summary><p>No. Compensation cess on some goods is separate and is not included.</p></details>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Related calculators</h2>
+      <div class="grid grid-3">
+        <a class="card calc-card" href="/income-tax-calculator"><span class="calc-card-title">Income Tax Calculator</span></a>
+        <a class="card calc-card" href="/discount-calculator"><span class="calc-card-title">Discount Calculator</span></a>
+        <a class="card calc-card" href="/percentage-calculator"><span class="calc-card-title">Percentage Calculator</span></a>
+      </div>
+    </section>
+
+    <p class="disclaimer-note">Calculated returns and results are estimates for educational use only, are not assured, and may vary with market performance or statutory changes. Read the full <a href="/disclaimer">Disclaimer</a>.</p>
+
+    <section class="author-box" aria-label="About the creator">
+      <img class="author-box-img" src="/assets/img/author-400.jpg" alt="Portrait of Tejas Waghmare, creator of Calculatorship" width="72" height="72">
+      <div class="author-box-body">
+        <h3>About the creator</h3>
+        <p>Built by Tejas Waghmare, an independent web developer creating simple and useful online calculators for everyday tasks.</p>
+        <div class="author-box-links">
+          <a href="/about">About the creator</a>
+          <a href="mailto:tejascopywrites@gmail.com?subject=Calculatorship%20mistake%20report">Report a mistake</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @partial:footer -->
+<!-- footer.html — Shared site footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <img src="/logo-white.svg" alt="Calculatorship" width="160" height="29">
+      <p>27 free calculators for India. Every one shows its formula and its working. Estimates only, not advice.</p>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Everyday</h3>
+        <ul>
+          <li><a href="/age-calculator">Age Calculator</a></li>
+          <li><a href="/percentage-calculator">Percentage Calculator</a></li>
+          <li><a href="/date-difference-calculator">Date Difference Calculator</a></li>
+          <li><a href="/discount-calculator">Discount Calculator</a></li>
+          <li><a href="/fuel-cost-calculator">Fuel Cost Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Health &amp; study</h3>
+        <ul>
+          <li><a href="/bmi-calculator">BMI Calculator</a></li>
+          <li><a href="/pregnancy-due-date-calculator">Pregnancy Due Date Calculator</a></li>
+          <li><a href="/cgpa-calculator">CGPA Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Loans</h3>
+        <ul>
+          <li><a href="/emi-calculator">EMI Calculator</a></li>
+          <li><a href="/home-loan-eligibility-calculator">Home Loan Eligibility Calculator</a></li>
+          <li><a href="/loan-prepayment-calculator">Loan Prepayment Calculator</a></li>
+          <li><a href="/simple-interest-calculator">Simple Interest Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Savings</h3>
+        <ul>
+          <li><a href="/compound-interest-calculator">Compound Interest Calculator</a></li>
+          <li><a href="/sip-calculator">SIP Calculator</a></li>
+          <li><a href="/step-up-sip-calculator">Step-Up SIP Calculator</a></li>
+          <li><a href="/lumpsum">Lumpsum Calculator</a></li>
+          <li><a href="/cagr-calculator">CAGR Calculator</a></li>
+          <li><a href="/fd-calculator">FD Calculator</a></li>
+          <li><a href="/rd-calculator">RD Calculator</a></li>
+          <li><a href="/ppf-calculator">PPF Calculator</a></li>
+          <li><a href="/swp-calculator">SWP Calculator</a></li>
+          <li><a href="/goal-calculator">Goal Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Tax &amp; salary</h3>
+        <ul>
+          <li><a href="/income-tax-calculator">Income Tax Calculator</a></li>
+          <li><a href="/in-hand-salary-calculator">In-Hand Salary Calculator</a></li>
+          <li><a href="/epf-calculator">EPF Calculator</a></li>
+          <li><a href="/gst-calculator">GST Calculator</a></li>
+          <li><a href="/salary-hike-calculator">Salary Hike Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/editorial-policy">Editorial Policy</a></li>
+          <li><a href="/corrections">Corrections</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/disclaimer">Disclaimer</a></li>
+          <li><a href="/cookies">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Calculatorship. All rights reserved.</span>
+      <span>Results are estimates for educational purposes only, not investment, tax, or legal advice. Calculatorship is not a SEBI-registered investment adviser.</span>
+    </div>
+  </div>
+</footer>
+<!-- @endpartial:footer -->
+  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/calc-core.js" defer></script>
+  <script src="/assets/js/calc-ui.js" defer></script>
+  <script src="/assets/js/paper.js" defer></script>
+  <script src="/assets/js/pages/gst-calculator.js" defer></script>
+</body>
+</html>

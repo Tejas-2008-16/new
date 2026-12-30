@@ -7,13 +7,9 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const PUB = path.join(ROOT, 'public');
 
-const CALC_PAGES = [
-  'index.html', 'lumpsum.html', 'cagr-calculator.html', 'compound-interest-calculator.html',
-  'simple-interest-calculator.html', 'inflation-calculator.html', 'emi-calculator.html',
-  'fd-calculator.html', 'scss-calculator.html', 'ssy-calculator.html', 'epf-calculator.html',
-  'nps-calculator.html', 'income-tax-calculator.html', 'advance-tax-calculator.html',
-  'hra-calculator.html', 'in-hand-salary-calculator.html', 'gratuity-calculator.html', 'gst-calculator.html'
-];
+const CALC_PAGES = fs.readdirSync(PUB)
+  .filter((f) => f.endsWith('.html'))
+  .filter((f) => f.includes('-calculator') || f === 'lumpsum.html');
 
 const errors = [];
 
@@ -24,21 +20,21 @@ for (const [file, maxBytes] of [['assets/img/author.jpg', 150 * 1024], ['assets/
   else if (fs.statSync(p).size > maxBytes) errors.push(`${file} exceeds ${maxBytes} bytes`);
 }
 
-// 2. /author page & Person JSON-LD
-const authorPath = path.join(PUB, 'author.html');
-if (!fs.existsSync(authorPath)) {
-  errors.push('Missing public/author.html');
+// 2. The about page names the creator and carries the portrait
+const aboutPath = path.join(PUB, 'about.html');
+if (!fs.existsSync(aboutPath)) {
+  errors.push('Missing public/about.html');
 } else {
-  const aHtml = fs.readFileSync(authorPath, 'utf8');
-  if (!aHtml.includes('https://www.calculatorship.in/author#person')) errors.push('author.html missing Person @id');
-  if (!aHtml.includes('alt="Portrait of Tejas Waghmare')) errors.push('author.html missing portrait alt text');
+  const aHtml = fs.readFileSync(aboutPath, 'utf8');
+  if (!aHtml.includes('Tejas Waghmare')) errors.push('about.html does not name the creator');
+  if (!aHtml.includes('alt="Portrait of Tejas Waghmare')) errors.push('about.html missing portrait alt text');
 }
 
-// 3. Footer, sitemap.xml, sitemap.html
+// 3. sitemap.xml and sitemap.html list the about page
 const smXml = fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8');
-if (!smXml.includes('https://www.calculatorship.in/author')) errors.push('sitemap.xml missing /author');
+if (!smXml.includes('https://www.calculatorship.in/about')) errors.push('sitemap.xml missing /about');
 const smHtml = fs.readFileSync(path.join(PUB, 'sitemap.html'), 'utf8');
-if (!smHtml.includes('href="/author"')) errors.push('sitemap.html missing /author');
+if (!smHtml.includes('href="/about"')) errors.push('sitemap.html missing /about');
 
 // 4. Calculator pages: byline + author box + no "we / our team / our company / editorial team / our experts"
 for (const f of CALC_PAGES) {
@@ -62,4 +58,4 @@ if (errors.length) {
   console.error('check-author FAILED:\n' + errors.map(e => '- ' + e).join('\n'));
   process.exit(1);
 }
-console.log(`check-author: OK (${allHtml.length} HTML files, 18 calculators verified).`);
+console.log(`check-author: OK (${allHtml.length} HTML files, ${CALC_PAGES.length} calculator pages verified).`);

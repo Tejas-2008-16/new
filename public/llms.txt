@@ -1,31 +1,33 @@
 # Calculatorship
 
-> Free online calculators for India — BMI, PPF, RD, home loan eligibility, pregnancy due date, CGPA, salary hike and loan prepayment. Every calculator shows its formula, its working and its assumptions.
+> Free calculators for India. Every calculator shows its formula, its working and its assumptions.
 
-Calculatorship (https://www.calculatorship.in) is a free, client-side calculator site. Eight calculators, all maths done in the browser, each one writing its working out on a sheet of paper — the formula, your numbers in it, and the answer. Results are estimates for educational use only.
+## Calculators
 
-## Health
-- [BMI Calculator](https://www.calculatorship.in/bmi-calculator): Body mass index from height and weight, with category and healthy weight range.
-- [Pregnancy Due Date Calculator](https://www.calculatorship.in/pregnancy-due-date-calculator): Due date from the first day of the last period and cycle length, using Naegele's rule.
-
-## Savings
-- [PPF Calculator](https://www.calculatorship.in/ppf-calculator): Public Provident Fund maturity from yearly deposit, rate and tenure.
-- [RD Calculator](https://www.calculatorship.in/rd-calculator): Recurring deposit maturity with quarterly compounding.
-
-## Loans
-- [Home Loan Eligibility Calculator](https://www.calculatorship.in/home-loan-eligibility-calculator): How much home loan an income, FOIR and existing EMIs support.
-- [Loan Prepayment Calculator](https://www.calculatorship.in/loan-prepayment-calculator): Interest and months saved by paying extra every month.
-
-## Salary & Study
-- [Salary Hike Calculator](https://www.calculatorship.in/salary-hike-calculator): New CTC, hike amount and monthly increase from a hike percentage.
-- [CGPA Calculator](https://www.calculatorship.in/cgpa-calculator): CGPA to percentage with the CBSE 9.5 multiplier.
-
-## Site
-- [Home](https://www.calculatorship.in/): All eight calculators.
-- [All calculators](https://www.calculatorship.in/calculators): Directory by category.
-- [About](https://www.calculatorship.in/about): Who runs Calculatorship.
-- [Contact](https://www.calculatorship.in/contact): Report a mistake.
-- [Editorial Policy](https://www.calculatorship.in/editorial-policy): How formulas and sources are checked.
-- [Corrections](https://www.calculatorship.in/corrections): Corrections log.
-- [Disclaimer](https://www.calculatorship.in/disclaimer): Estimates only, not advice.
-- [Privacy](https://www.calculatorship.in/privacy) · [Terms](https://www.calculatorship.in/terms) · [Cookies](https://www.calculatorship.in/cookies) · [Sitemap](https://www.calculatorship.in/sitemap)
+- [Age Calculator](https://www.calculatorship.in/age-calculator): How old am I, exactly?
+- [Percentage Calculator](https://www.calculatorship.in/percentage-calculator): What is X% of a number?
+- [Date Difference Calculator](https://www.calculatorship.in/date-difference-calculator): How many days between two dates?
+- [Discount Calculator](https://www.calculatorship.in/discount-calculator): What is the final price after a discount?
+- [Fuel Cost Calculator](https://www.calculatorship.in/fuel-cost-calculator): What will this trip cost in fuel?
+- [BMI Calculator](https://www.calculatorship.in/bmi-calculator): What is my body mass index?
+- [Pregnancy Due Date Calculator](https://www.calculatorship.in/pregnancy-due-date-calculator): When is my due date?
+- [CGPA Calculator](https://www.calculatorship.in/cgpa-calculator): What is my CGPA in percentage?
+- [EMI Calculator](https://www.calculatorship.in/emi-calculator): What is my monthly loan EMI?
+- [Home Loan Eligibility Calculator](https://www.calculatorship.in/home-loan-eligibility-calculator): How much home loan can my income support?
+- [Loan Prepayment Calculator](https://www.calculatorship.in/loan-prepayment-calculator): How much does an extra EMI save?
+- [Simple Interest Calculator](https://www.calculatorship.in/simple-interest-calculator): What is the simple interest on a sum?
+- [Compound Interest Calculator](https://www.calculatorship.in/compound-interest-calculator): What does compound interest add up to?
+- [SIP Calculator](https://www.calculatorship.in/sip-calculator): What will my monthly SIP grow to?
+- [Step-Up SIP Calculator](https://www.calculatorship.in/step-up-sip-calculator): What if I raise my SIP every year?
+- [Lumpsum Calculator](https://www.calculatorship.in/lumpsum): What will a one-time investment become?
+- [CAGR Calculator](https://www.calculatorship.in/cagr-calculator): What yearly rate did my investment grow at?
+- [FD Calculator](https://www.calculatorship.in/fd-calculator): What will my fixed deposit mature at?
+- [RD Calculator](https://www.calculatorship.in/rd-calculator): What will my recurring deposit mature at?
+- [PPF Calculator](https://www.calculatorship.in/ppf-calculator): What will my PPF be worth after 15 years?
+- [SWP Calculator](https://www.calculatorship.in/swp-calculator): How long will my corpus last if I withdraw monthly?
+- [Goal Calculator](https://www.calculatorship.in/goal-calculator): How much SIP do I need for a target amount?
+- [Income Tax Calculator](https://www.calculatorship.in/income-tax-calculator): How much income tax will I pay?
+- [In-Hand Salary Calculator](https://www.calculatorship.in/in-hand-salary-calculator): What is my monthly take-home from this CTC?
+- [EPF Calculator](https://www.calculatorship.in/epf-calculator): How much will my provident fund be at retirement?
+- [GST Calculator](https://www.calculatorship.in/gst-calculator): What is the GST on this amount?
+- [Salary Hike Calculator](https://www.calculatorship.in/salary-hike-calculator): What does a 20% hike do to my salary?
